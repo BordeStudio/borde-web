@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* imagenes que se destapan al bajar */
+.js-reveal .rv{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.6,.05,.25,1)}
+.js-reveal .rv img{transform:scale(1.08);transition:transform 1.6s cubic-bezier(.3,.1,.25,1)}
+.js-reveal .rv.in{clip-path:inset(0 0 0 0)}
+.js-reveal .rv.in img{transform:none}
+.detalle-band{position:relative;margin-top:var(--section);aspect-ratio:21/9;max-height:80svh;width:100%;overflow:hidden;background:#111}
+.detalle-band video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.detalle-band::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(17,17,17,.72),rgba(17,17,17,0));pointer-events:none}
+.detalle-tag{z-index:1;position:absolute;left:var(--gut-l);bottom:clamp(16px,3vw,40px);color:#F6F5EF;font-weight:300;font-size:clamp(22px,2.6vw,44px);letter-spacing:-0.05em;text-shadow:0 1px 20px rgba(0,0,0,.3)}
+@media (max-width:760px){.detalle-band{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.detalle-band video{display:none}.detalle-band{background:url(media/detalle_grafito2.jpg) center/cover}}
+.stmt-pin{position:relative}
+.stmt-stick{display:flex;justify-content:center;align-items:center;padding-block:var(--section)}
+.stmt-stick p{max-width:17em;text-align:center;margin:0;text-wrap:balance}
+@media (prefers-reduced-motion:no-preference){
+.stmt-pin.on{height:150svh}
+.stmt-pin.on .stmt-stick{position:sticky;top:20svh;height:60svh;padding-block:0}
+@media (max-width:760px){.stmt-pin.on{height:125svh}.stmt-pin.on .stmt-stick{top:25svh;height:50svh}}
+.stmt-pin.on .w{opacity:.16;transition:opacity .25s ease}
+.stmt-pin.on .w.lit{opacity:1}
+}
+/* legibilidad: textos más grandes */
+html{-webkit-text-size-adjust:100%}
+.body{font-size:clamp(17px,1.2vw,20px);line-height:1.55;max-width:46ch}
+.label{font-size:15px;line-height:1.4}
+.btn{height:50px;padding:0 26px;font-size:16px}
+.nav a{font-size:15px}
+.hero-copy p{font-size:clamp(17px,1.3vw,21px)}
+.terraza-text .body,.pro-text .body{font-size:clamp(17px,1.25vw,21px)}
+.obj figcaption span:first-child{font-size:18px}
+.como-steps strong{font-size:clamp(20px,1.6vw,26px)}
+.talk-form label{font-size:15px}
+.talk-form input,.talk-form select,.talk-form textarea{font-size:17px;height:54px}
+.talk-form textarea{height:auto}
+.foot a,.foot{font-size:16px}
+.chips a{font-size:16px;padding:11px 18px}
+.proj-tag>span:first-child{font-size:17px}
+.contact-line{font-size:17px}
+@media (max-width:480px){.nav a{font-size:14px}}
+</style>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Borde. — Cocinas y muebles a medida en Barcelona</title>
+<meta name="description" content="Taller de diseño y fabricación en Barcelona. Cocinas, muebles y objetos a medida para particulares, arquitectos e interioristas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Borde.">
+<meta property="og:title" content="Borde. — Cocinas y muebles a medida en Barcelona">
+<meta property="og:description" content="Taller de diseño y fabricación en Barcelona. Cocinas, muebles y objetos a medida para particulares, arquitectos e interioristas.">
+<meta property="og:url" content="https://borde.studio/">
+<meta property="og:image" content="https://borde.studio/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F5EF">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap">
+<style>
+/* Layout: full-bleed animated hero, then rounded cards on bone white; one family (DM Sans 300/400), single light brand look */
+:root{
+  --bg:#F6F5EF; --panel:#E8E4DC; --beige:#DACFBE; --ink:#1B1C1C; --ink-soft:#58544C; --line:#D8D0C2; --white:#FFFFFF;
+  --navy:#303B56; --rust:#A24617; --olive:#4C5030; --mustard:#CE8A39;
+  --sans:"DM Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --r-card:12px; --r-img:0px; --r-bento:30px; --gap:max(10px,1.1vw); --section:max(72px,8vw);
+  --gut-l:max(16px,env(safe-area-inset-left,0px),2vw); --gut-r:max(16px,env(safe-area-inset-right,0px),2vw);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;letter-spacing:-.05em;font-optical-sizing:none;font-variation-settings:"opsz" 14;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;letter-spacing:inherit;font-optical-sizing:none;font-variation-settings:"opsz" 14;color:inherit}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.light{font-weight:300;line-height:1;text-wrap:balance;margin:0}
+.h-xl{font-size:clamp(34px,4.2vw,84px)}
+.h-l{font-size:clamp(30px,3.4vw,64px)}
+.h-m{font-size:clamp(22px,2.1vw,38px);line-height:1.08}
+.body{font-size:clamp(14px,1vw,17px);line-height:1.5;max-width:42ch}
+.label{font-size:13px;color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:999px;border:0;font-size:14px;text-decoration:none;cursor:pointer;transition:opacity .25s,transform .25s}
+.btn:hover{opacity:.85}
+.btn-dark{background:var(--ink);color:var(--bg)}
+.btn-light{background:var(--white);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+section{scroll-margin-top:84px}
+
+/* header */
+.site-head{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:14px;transition:background .3s,backdrop-filter .3s}
+.site-head.scrolled{background:rgba(246,245,239,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.wordmark{display:block;height:24px;width:auto;color:var(--ink)}
+.nav{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(246,245,239,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.nav a{white-space:nowrap;padding:9px 16px;border-radius:999px;font-size:14px;text-decoration:none;transition:background .25s}
+.nav a:hover{background:var(--white)}
+@media (max-width:480px){.nav{gap:0;padding:4px}.nav a{padding:7px 10px;font-size:13px}.wordmark{height:20px}}
+
+/* hero */
+.hero{position:relative;width:100%;aspect-ratio:16/9;max-height:100svh;overflow:hidden;background:var(--panel)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-copy{position:absolute;left:var(--gut-l);bottom:clamp(20px,3vw,48px);display:flex;flex-direction:column;gap:10px;max-width:min(560px,80%)}
+.hero-copy p{margin:0;font-size:clamp(14px,1.1vw,18px)}
+.hero-copy h1,.hero-copy p{color:#F6F5EF;text-shadow:0 1px 24px rgba(0,0,0,.25)}
+.hero-toggle{position:absolute;right:var(--gut-r);bottom:clamp(20px,3vw,48px);height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(246,245,239,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;cursor:pointer}
+@media (max-aspect-ratio:1/1){.hero{aspect-ratio:9/16;max-height:none}}
+
+/* statement */
+.statement{display:flex;justify-content:center;padding-block:var(--section)}
+.statement p{max-width:17em;text-align:center}
+
+/* objetos */
+.objetos-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:clamp(20px,2vw,32px)}
+.coll{margin-bottom:clamp(36px,4vw,64px)}
+.coll-title{display:flex;align-items:baseline;gap:14px;margin:0 0 14px}
+.coll-title h3{margin:0;font-weight:400;font-size:clamp(17px,1.3vw,22px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.card{display:flex;flex-direction:column;gap:12px;padding:10px 10px 16px;border-radius:var(--r-card);background:var(--panel);text-decoration:none;min-width:0}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r-img);background:var(--beige)}
+.card .meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 8px;padding:0 8px}
+.card .name{font-size:15px}
+.card .price{font-size:13px;color:var(--ink-soft)}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* escenas con puntos */
+.scene{position:relative;width:auto;margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r));aspect-ratio:16/9;border-radius:0;overflow:hidden;background:var(--panel)}
+.scene img{width:100%;height:100%;object-fit:cover}
+.hs{position:absolute;display:flex;align-items:center;gap:8px;padding:8px;border:0;background:transparent;cursor:pointer;transform:translate(-13px,-50%);color:var(--ink)}
+.hs.left{flex-direction:row-reverse;transform:translate(calc(-100% + 13px),-50%)}
+.hs-dot{position:relative;flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 1px rgba(27,28,28,.22),0 1px 6px rgba(27,28,28,.18);animation:hs-beat 1.6s ease-in-out infinite}
+.hs-dot::before,.hs-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1.5px solid rgba(246,245,239,.95);animation:hs-pulse 1.6s ease-out infinite}
+.hs-dot::after{animation-delay:.8s}
+@keyframes hs-pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(2.6);opacity:0}}
+@keyframes hs-beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.hs-pill{display:flex;align-items:baseline;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(246,245,239,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;line-height:1;white-space:nowrap;opacity:0;transform:translateX(-4px);pointer-events:none;transition:opacity .25s,transform .25s}
+.hs.left .hs-pill{transform:translateX(4px)}
+.hs-price{color:var(--ink-soft)}
+.hs:hover .hs-pill,.hs:focus-visible .hs-pill,.hs[data-open="true"] .hs-pill{opacity:1;transform:none}
+.hs:focus-visible{outline:none}.hs:focus-visible .hs-dot{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:600px){.hs-pill{font-size:11.5px;padding:6px 10px}.hs-price{display:none}.hs[data-open="true"] .hs-price{display:inline}}
+@media (prefers-reduced-motion:reduce){.hs-dot,.hs-dot::before,.hs-dot::after{animation:none}.hs-dot::before,.hs-dot::after{opacity:0}}
+
+
+/* steps, banner pro, idioma */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;grid-column:1/-1}
+.steps li::before{display:none}
+#objetos{padding-top:var(--section)}
+.steps li{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--r-card);background:rgba(246,245,239,.6);font-size:14px}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pro{padding-top:var(--section)}
+.pro-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;align-items:end;gap:24px;padding:clamp(20px,2.4vw,44px);border-radius:var(--r-card);background:var(--olive);color:var(--bg)}
+@media (max-width:760px){.pro-card{grid-template-columns:1fr;align-items:start}}
+.head-right{display:flex;align-items:center;gap:8px}
+.lang{display:flex;gap:2px;padding:5px;border-radius:999px;background:rgba(246,245,239,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lang button{border:0;background:transparent;padding:8px 10px;border-radius:999px;font-size:12.5px;cursor:pointer;color:var(--ink-soft)}
+.lang button[aria-pressed="true"]{background:var(--white);color:var(--ink)}
+@media (max-width:480px){.lang{display:none}}
+
+
+/* hero: tramos de marca sobre negro */
+.hero .hero-copy{transition:opacity .5s}
+.hero.is-brand .hero-copy{opacity:0;pointer-events:none}
+.site-head.on-dark:not(.scrolled) .wordmark{color:var(--bg)}
+/* cierre con la B animada */
+.logob-anim{display:flex;justify-content:center;align-items:center;min-height:min(70svh,620px);padding-block:clamp(48px,8vw,112px)}
+.logob-anim video{display:block;width:clamp(150px,13vw,210px);max-width:100%;height:auto}
+.logob-anim .logob{display:none}
+@media (prefers-reduced-motion:reduce){.logob-anim video{display:none}.logob-anim .logob{display:block;width:clamp(122px,10.6vw,172px)}}
+
+
+/* bloqueo de scroll durante la intro del hero */
+html.intro-lock,html.intro-lock body{overflow:hidden;overscroll-behavior:none}
+html.intro-lock body{touch-action:none}
+
+/* por qué */
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);padding-top:0}
+.why h2{grid-column:1/-1;margin-bottom:clamp(8px,1vw,16px)}
+.why-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:clamp(220px,22vw,380px);padding:clamp(18px,1.6vw,28px);border-radius:var(--r-card);background:var(--panel)}
+.why-card p{text-align:center}
+@media (max-width:760px){.why{grid-template-columns:1fr}}
+
+/* a medida */
+.medida{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap);padding-top:var(--section)}
+.medida img{width:calc(100% + var(--gut-l) + var(--gut-r));max-width:none;margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r));aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:0}
+.medida-card{display:grid !important;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}
+.medida-card .row{grid-column:1/-1}
+.medida-card{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(20px,2.4vw,44px);border-radius:var(--r-card);background:var(--beige)}
+.medida-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:clamp(14px,1vw,16px)}
+.medida-card li{display:flex;gap:10px}
+.medida-card li::before{content:"";flex:0 0 7px;height:7px;margin-top:.5em;border-radius:50%;background:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:760px){.medida-card{grid-template-columns:1fr !important}}
+
+/* bento */
+.mood{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:clamp(24px,3vw,56px);padding-top:var(--section)}
+.mood-copy{display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.mood-copy .soft{color:#8C857A}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(8,max(34px,4.6vw));gap:max(10px,1.1vw)}
+.bento>*{border-radius:var(--r-bento);overflow:hidden;min-width:0}
+.bento img{width:100%;height:100%;object-fit:cover}
+.tile-navy{background:var(--navy);color:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:max(16px,1.8vw)}
+.tile-olive{background:var(--olive);color:var(--bg);display:flex;justify-content:flex-end;padding:max(14px,1.6vw)}
+.tile-navy .wordmark{color:var(--bg);height:clamp(18px,1.8vw,30px)}
+@media (max-width:760px){.mood{grid-template-columns:1fr}}
+
+/* nosotros */
+.about{padding-top:var(--section)}
+.about-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(20px,2vw,32px)}
+.person{display:flex;flex-direction:column;justify-content:space-between;gap:40px;padding:clamp(18px,2vw,36px);border-radius:var(--r-card);background:var(--panel)}
+.person:nth-child(2){background:var(--beige)}
+.person-top{display:grid;grid-template-columns:clamp(88px,10vw,160px) 1fr;gap:clamp(12px,1.6vw,28px);align-items:start}
+.photo{aspect-ratio:1/1;border-radius:var(--r-img);display:flex;align-items:flex-end;padding:10px 12px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+
+/* hablemos */
+.talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);padding-top:var(--section)}
+.talk-copy{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(20px,2.4vw,44px);border-radius:var(--r-card);background:var(--ink);color:var(--bg)}
+.talk-copy .label{color:#B9B3A8}
+.contact-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(16px,1.3vw,22px)}
+.copy-btn{height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(246,245,239,.4);background:transparent;color:var(--bg);font-size:12.5px;cursor:pointer}
+form.talk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:clamp(16px,1.6vw,28px);border-radius:var(--r-card);background:var(--panel);align-content:start}
+.talk-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-soft)}
+.talk-form .full{grid-column:1/-1}
+.talk-form input,.talk-form select,.talk-form textarea{height:48px;padding:0 14px;border:0;border-radius:14px;background:var(--white);font-size:15px;color:var(--ink)}
+.talk-form textarea{height:auto;padding:14px;resize:vertical}
+.form-note{grid-column:1/-1;margin:0;font-size:13px;color:var(--ink-soft)}
+@media (max-width:760px){.talk{grid-template-columns:1fr}form.talk-form{grid-template-columns:1fr}}
+
+/* instagram */
+.insta{padding-block:var(--section)}
+.insta-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap);margin-top:clamp(20px,2vw,32px);margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r))}
+.insta-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:0}
+@media (max-width:760px){.insta-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* footer */
+.logob{display:block;width:100%;height:auto;color:var(--ink)}
+.foot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding-block:36px 40px;margin-top:clamp(20px,2.4vw,40px);border-top:1px solid var(--line);font-size:13px;line-height:1.9}
+.foot div{display:flex;flex-direction:column;min-width:0}
+.foot a{text-decoration:none}.foot a:hover{color:var(--ink-soft)}
+@media (max-width:760px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* A medida: tres espacios */
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding-top:var(--section);margin-bottom:clamp(24px,3vw,48px)}
+.sec-head h2{max-width:14em;margin:0;text-wrap:balance}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips a{padding:9px 16px;border-radius:999px;background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px}
+.space{margin-bottom:clamp(48px,6vw,96px);scroll-margin-top:84px}
+.space-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:0 0 14px}
+.space-head h3{margin:0;font-weight:300;font-size:clamp(26px,2.4vw,44px)}
+.space .scene{margin-bottom:var(--gap)}
+.gallery{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:var(--gap)}
+.gallery figure{margin:0;overflow:hidden;background:var(--panel);min-height:0}
+.gallery .g-big{grid-row:1/span 2;aspect-ratio:16/10}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover}
+.g-ph{display:flex;align-items:flex-end;padding:16px;background:repeating-linear-gradient(135deg,var(--panel) 0 14px,var(--beige) 14px 15px)}
+@media (max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-template-rows:auto}.gallery .g-big{grid-column:1/-1;grid-row:auto}.gallery .g-sm{aspect-ratio:1}}
+/* hero en telefono: video 4:5 y texto debajo */
+@media (max-aspect-ratio:1/1){
+.hero{aspect-ratio:auto;max-height:none;overflow:visible;background:var(--bg)}
+.hero video{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:4/5}
+.hero-copy{position:static;max-width:none;padding:16px var(--gut-r) 0 var(--gut-l)}
+.hero-copy h1{position:absolute;left:var(--gut-l);right:var(--gut-r);top:calc(125vw - 18px);transform:translateY(-100%);margin:0}
+.hero-copy p{color:var(--ink);text-shadow:none}
+.hero.is-brand .hero-copy{opacity:1;pointer-events:auto}
+.hero-copy h1{transition:opacity .5s}
+.hero.is-brand .hero-copy h1{opacity:0}
+.hero-toggle{top:76px;bottom:auto}
+}
+.proj-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}
+.proj-tag>span:first-child{font-size:15px}
+/* como trabajamos y banda para estudios: negro, blanco y claro */
+.como{padding-top:var(--section)}
+.como-head{display:grid;gap:18px;max-width:1100px;margin-bottom:clamp(32px,4vw,64px)}
+.como-head h2{margin:0;text-wrap:balance}
+.como-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.como-steps li{display:flex;flex-direction:column;gap:10px;padding:22px 20px 8px 0;border-right:1px solid var(--line)}
+.como-steps li:last-child{border-right:0}
+.como-steps li+li{padding-left:20px}
+.como-steps li::before{display:none}
+.como-steps .num{font-weight:300;font-size:clamp(48px,6vw,112px);line-height:.9;letter-spacing:-0.06em}
+.como-steps strong{font-weight:400;font-size:clamp(18px,1.5vw,24px)}
+.como-steps .label{max-width:24ch}
+@media (max-width:760px){.como-steps{grid-template-columns:1fr 1fr}.como-steps li{border-right:0;border-bottom:1px solid var(--line);padding:18px 12px 18px 0}.como-steps li+li{padding-left:0}.como-steps li:nth-child(even){padding-left:12px;border-left:1px solid var(--line)}}
+.pro-band{background:var(--ink);color:var(--bg);padding-block:clamp(56px,8vw,128px);display:grid;gap:22px}
+.pro-band .label{color:#B9B3A8}
+.pro-band h2{margin:0;max-width:12em;text-wrap:balance}
+.pro-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.pro-foot .body{margin:0;color:#D8D2C6}
+.gallery figure{position:relative}
+.gallery img{position:absolute;inset:0}
+.pro-band{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,72px)}
+.pro-text{display:grid;gap:22px;align-content:center}
+.pro-text .body{margin:0;color:#D8D2C6}
+.pro-draw{width:100%;max-width:640px;height:auto;justify-self:end;color:#F6F5EF;--ink:#1B1C1C}
+@media (max-width:760px){.pro-band{grid-template-columns:1fr}.pro-draw{justify-self:center;max-width:420px}}
+.terraza{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,56px);align-items:end}
+.terraza figure{margin:0;aspect-ratio:4/3;overflow:hidden;background:var(--panel)}
+.terraza img{width:100%;height:100%;object-fit:cover;display:block}
+.terraza-text{display:grid;gap:16px;padding-bottom:4px}
+.terraza-text h4{margin:0;font-weight:300;font-size:clamp(44px,5.4vw,96px);line-height:.92;letter-spacing:-0.06em}
+.terraza-text .body{margin:0}
+@media (max-width:760px){.terraza{grid-template-columns:1fr}}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.card{position:relative;aspect-ratio:16/10;perspective:1200px}
+.card-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,.05,.25,1)}
+.card.flip .card-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--panel)}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.back{transform:rotateY(180deg)}
+.face .tag{position:absolute;left:10px;bottom:10px;padding:5px 10px;border-radius:999px;background:rgba(246,245,239,.88);font-size:12px;opacity:0;transition:opacity .4s}
+.card.match .tag{opacity:1}
+.card.match::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px var(--ink);pointer-events:none}
+@media (max-width:760px){.memo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.terraza figure{border-radius:var(--r-bento)}
+.mosaic{display:grid;gap:1px;background:var(--ink);grid-template-columns:repeat(var(--mc,8),1fr);width:calc(100% + var(--gut-l) + var(--gut-r));margin-left:calc(-1 * var(--gut-l));overflow:hidden;max-height:100svh}
+.mosaic .t{aspect-ratio:1;position:relative;overflow:hidden;background:var(--panel)}
+.mosaic .t i{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s ease}
+.mosaic .t i.on{opacity:1}
+.mlogo{background:var(--ink);display:flex;align-items:center;justify-content:center;padding:6%}
+.mlogo svg{width:84%;height:auto;color:#F6F5EF}
+@media (max-width:760px){.mosaic{--mc:4}}
+.objs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.obj{margin:0;display:grid;gap:10px}
+.obj .crop{display:block;overflow:hidden;border-radius:var(--r-card)}
+.obj img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r-card);background:var(--panel);display:block}
+.obj video{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:68% 50%;border-radius:var(--r-card);background:var(--panel);display:block}
+.obj figcaption{display:grid;gap:2px}
+.obj figcaption span:first-child{font-size:16px}
+.obj:first-child{grid-column:span 2}
+.obj.wide{grid-column:span 2}.obj.wide video,.obj.wide img{aspect-ratio:1.6;object-position:50% 50%}
+
+.obj:first-child img,.obj:first-child video{aspect-ratio:1.6}
+@media (max-width:760px){.objs{grid-template-columns:repeat(2,minmax(0,1fr))}.obj:first-child img,.obj:first-child video{aspect-ratio:1.6}}
+
+/* sistema tipografico: un tamaño de titulo y uno de texto */
+:root{--t-title:clamp(32px,3.8vw,68px);--t-text:clamp(16px,1.25vw,20px)}
+.h-xl,.h-l,.h-m,.space-head h3,.terraza-text h4,.detalle-tag,#taller-title,.como-steps .num,.stmt-stick p{font-size:var(--t-title)!important;line-height:1.05}
+.body,.label,.btn,.nav a,.hero-copy p,.obj figcaption span,.obj figcaption span:first-child,.como-steps strong,.talk-form label,.talk-form input,.talk-form select,.talk-form textarea,.foot,.foot a,.chips a,.proj-tag>span,.contact-line,.form-note,.medida-card ul,.lang button,.hero-toggle,.copy-btn,.steps li{font-size:var(--t-text)}
+.space-head{gap:6px 20px;margin-bottom:clamp(16px,1.6vw,24px)}
+.como-steps strong,.obj figcaption span:first-child{font-weight:500;color:var(--ink)}
+.como-steps .label,.obj figcaption .label{color:var(--ink-soft)}
+@media (max-width:480px){.nav a{font-size:14px}.lang button{font-size:14px}}
+
+/* solo Regular y Bold */
+body{font-weight:400}
+.light,h1,h2,h3,h4,.h-xl,.h-l,.h-m,.space-head h3,.terraza-text h4,.detalle-tag,#taller-title,.como-steps .num,.stmt-stick p,.coll-title h3,[style*="font-weight:300"],[style*="font-weight:400"]{font-weight:400!important}
+.como-steps strong,.obj figcaption span:first-child,.foot strong{font-weight:700}
+/* titular del hero en una linea salvo en telefono */
+@media (min-width:600px){.hero-copy{max-width:none}.hero-copy h1{white-space:nowrap}}
+
+/* objetos: todas las imagenes de una fila con la misma altura */
+@media (min-width:761px){.objs{container-type:inline-size;--oh:calc((100cqw - 3 * var(--gap)) / 4 * 1.25)}
+.objs .obj img,.objs .obj video{aspect-ratio:auto!important;height:var(--oh)}
+.objs .obj{align-content:start}}
+
+/* boceto animado antes del contacto */
+.boceto{margin:0;padding-top:var(--section)}
+.boceto video{display:block;width:100%;max-width:1100px;margin:0 auto;aspect-ratio:16/9;mix-blend-mode:multiply}
+.boceto+.talk{padding-top:clamp(8px,1vw,16px)}
+
+/* fluidez: scroll suave a las anclas y margen bajo el menu fijo */
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+section[id],article[id]{scroll-margin-top:84px}
+
+/* logo del pie: el fondo del video funde con la pagina, sin recuadro */
+.logob-anim video{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+/* objetos en telefono: misma altura por fila */
+@media (max-width:760px){.objs{container-type:inline-size;--ohm:calc((100cqw - var(--gap)) / 2 * 1.25)}.objs .obj:not(:first-child):not(.wide) img,.objs .obj:not(:first-child):not(.wide) video{aspect-ratio:auto!important;height:var(--ohm)}.objs .obj{align-content:start}}
+</style>
+<link rel="canonical" href="https://borde.studio/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Borde.", "url": "https://borde.studio/", "email": "hola@borde.studio", "image": "https://borde.studio/og.jpg", "logo": "https://borde.studio/apple-touch-icon.png", "description": "Taller de diseño y fabricación en Barcelona. Cocinas, muebles y objetos a medida para particulares, arquitectos e interioristas.", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "areaServed": ["Barcelona", "Catalunya"], "knowsLanguage": ["es", "ca", "en"]}</script>
+</head>
+<body>
+
+<header class="site-head wrap" id="top">
+  <a href="#top" aria-label="Borde. inicio"><svg class="wordmark" viewBox="0 0 167.38 47.67" aria-hidden="true"><g transform="translate(-216.31 -126.16)"><path d="M 237.87 170.02 C 240.32 170.02 242.47 169.59 244.32 168.73 C 246.17 167.88 247.62 166.64 248.67 165.03 C 249.72 163.41 250.25 161.48 250.25 159.22 L 250.25 158.64 C 250.25 156.69 249.88 155.12 249.16 153.91 C 248.45 152.7 247.58 151.78 246.57 151.14 C 245.55 150.5 244.62 150.06 243.77 149.82 L 243.77 148.77 C 244.62 148.5 245.53 148.05 246.48 147.4 C 247.43 146.76 248.26 145.85 248.96 144.66 C 249.66 143.47 250.01 141.95 250.01 140.08 L 250.01 139.49 C 250.01 137.36 249.5 135.52 248.46 133.98 C 247.43 132.44 245.99 131.26 244.14 130.42 C 242.3 129.58 240.13 129.16 237.64 129.16 L 219.31 129.16 L 219.31 170.02 Z M 227.02 152.98 L 236.94 152.98 C 238.65 152.98 240.01 153.39 241.02 154.2 C 242.04 155.02 242.54 156.19 242.54 157.7 L 242.54 158.29 C 242.54 159.8 242.02 160.97 241 161.79 C 239.96 162.61 238.61 163.02 236.94 163.02 L 227.02 163.02 Z M 227.02 136.17 L 236.82 136.17 C 238.46 136.17 239.78 136.57 240.79 137.36 C 241.8 138.16 242.31 139.3 242.31 140.78 L 242.31 141.36 C 242.31 142.8 241.79 143.93 240.76 144.75 C 239.73 145.56 238.41 145.97 236.82 145.97 L 227.02 145.97 Z M 275.4 169.09 C 277.7 167.92 279.5 166.23 280.83 164.01 C 282.15 161.79 282.81 159.12 282.81 156.01 L 282.81 155.08 C 282.81 151.96 282.15 149.3 280.83 147.08 C 279.5 144.86 277.7 143.17 275.4 142 C 273.1 140.84 270.52 140.25 267.64 140.25 C 264.76 140.25 262.17 140.84 259.88 142 C 257.58 143.17 255.77 144.86 254.45 147.08 C 253.12 149.3 252.46 151.96 252.46 155.08 L 252.46 156.01 C 252.46 159.12 253.12 161.79 254.45 164.01 C 255.77 166.23 257.58 167.92 259.88 169.09 C 262.17 170.25 264.76 170.84 267.64 170.84 C 270.52 170.84 273.1 170.25 275.4 169.09 M 262.04 162.11 C 260.55 160.65 259.82 158.56 259.82 155.84 L 259.82 155.25 C 259.82 152.53 260.55 150.44 262.04 148.98 C 263.51 147.52 265.38 146.79 267.64 146.79 C 269.93 146.79 271.81 147.52 273.27 148.98 C 274.73 150.44 275.46 152.53 275.46 155.25 L 275.46 155.84 C 275.46 158.56 274.72 160.65 273.24 162.11 C 271.76 163.57 269.89 164.3 267.64 164.3 C 265.38 164.3 263.51 163.57 262.04 162.11 M 294.02 170.02 L 294.02 153.56 C 294.02 151.5 294.62 149.97 295.83 148.98 C 297.03 147.98 298.57 147.49 300.44 147.49 L 304.05 147.49 L 304.05 140.95 L 300.55 140.95 C 299.23 140.95 298.07 141.23 297.08 141.77 C 296.09 142.32 295.38 143.17 294.95 144.34 L 293.9 144.34 L 293.9 141.07 L 286.66 141.07 L 286.66 170.02 Z M 323.52 169.49 C 324.9 168.6 325.92 167.61 326.59 166.52 L 327.64 166.52 L 327.64 170.02 L 334.87 170.02 L 334.87 129.16 L 327.52 129.16 L 327.52 144.4 L 326.47 144.4 C 326.08 143.7 325.52 143.04 324.78 142.41 C 324.04 141.79 323.07 141.27 321.89 140.87 C 320.7 140.46 319.23 140.25 317.48 140.25 C 315.14 140.25 312.99 140.83 311 141.98 C 309.02 143.12 307.42 144.8 306.21 147.02 C 305.01 149.24 304.41 151.93 304.41 155.08 L 304.41 156.01 C 304.41 159.16 305.01 161.85 306.21 164.07 C 307.42 166.29 309.03 167.97 311.03 169.11 C 313.04 170.26 315.18 170.84 317.48 170.84 C 320.12 170.84 322.14 170.39 323.52 169.49 M 314.04 162.23 C 312.52 160.77 311.76 158.64 311.76 155.84 L 311.76 155.25 C 311.76 152.45 312.52 150.32 314.04 148.86 C 315.55 147.4 317.44 146.67 319.7 146.67 C 321.99 146.67 323.89 147.4 325.39 148.86 C 326.89 150.32 327.64 152.45 327.64 155.25 L 327.64 155.84 C 327.64 158.64 326.88 160.77 325.36 162.23 C 323.84 163.69 321.95 164.41 319.7 164.41 C 317.44 164.41 315.55 163.69 314.04 162.23 M 359.85 169.58 C 361.56 168.75 362.94 167.73 363.96 166.55 C 365 165.36 365.79 164.26 366.33 163.25 L 360.32 160.1 C 359.81 161.19 359.07 162.18 358.1 163.07 C 357.13 163.97 355.61 164.41 353.55 164.41 C 351.53 164.41 349.81 163.79 348.41 162.55 C 347.01 161.3 346.27 159.69 346.2 157.7 L 367.27 157.7 L 367.27 155.2 C 367.27 152.24 366.68 149.64 365.51 147.4 C 364.35 145.16 362.71 143.41 360.61 142.15 C 358.51 140.89 356.04 140.25 353.2 140.25 C 350.32 140.25 347.79 140.87 345.61 142.09 C 343.43 143.32 341.74 145.05 340.54 147.29 C 339.33 149.52 338.72 152.16 338.72 155.2 L 338.72 155.89 C 338.72 158.93 339.34 161.57 340.56 163.8 C 341.79 166.04 343.5 167.77 345.7 169 C 347.9 170.22 350.44 170.84 353.32 170.84 C 355.96 170.84 358.14 170.42 359.85 169.58 M 348.41 148.19 C 349.58 147.18 351.16 146.67 353.14 146.67 C 355.05 146.67 356.59 147.18 357.78 148.19 C 358.96 149.2 359.64 150.55 359.79 152.22 L 346.25 152.22 C 346.52 150.55 347.25 149.2 348.41 148.19 M 379.11 169.29 C 380.16 168.26 380.69 166.93 380.69 165.29 C 380.69 163.66 380.16 162.32 379.11 161.29 C 378.06 160.26 376.76 159.75 375.2 159.75 C 373.61 159.75 372.27 160.26 371.2 161.29 C 370.13 162.32 369.6 163.66 369.6 165.29 C 369.6 166.93 370.13 168.26 371.2 169.29 C 372.27 170.32 373.61 170.84 375.2 170.84 C 376.76 170.84 378.06 170.32 379.11 169.29" fill="currentColor"/></g></svg></a>
+  <div class="head-right">
+    <nav class="nav" aria-label="Menú principal">
+      <a href="#a-medida">A medida</a>
+      <a href="#como-trabajamos">Cómo trabajamos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Idioma"><button type="button" aria-pressed="true">ES</button><button type="button" aria-pressed="false">CA</button><button type="button" aria-pressed="false">EN</button></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero is-brand" aria-label="Cocina hecha por Borde.">
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/poster_x1_16x9.jpg" aria-label="La B de Borde. se estira con el nombre y da paso a una cocina de madera, con acercamientos a cajones y horno.">
+      <source src="media/hero_x7_16x9.mp4" type="video/mp4">
+    </video>
+    <div class="hero-copy">
+      <h1 class="light h-xl">El borde lo es todo.</h1>
+      <p>Cocinas y muebles a medida, diseñados y fabricados en Barcelona.</p>
+      <div class="row" style="margin-top:6px"><a class="btn btn-dark" href="#contacto">Hablemos de tu proyecto</a></div>
+    </div>
+    <button class="hero-toggle" id="heroToggle" type="button" aria-pressed="false">Pausar</button>
+  </section>
+
+  <section class="stmt-pin" id="stmt">
+    <div class="stmt-stick wrap">
+      <p class="light h-xl" id="stmtText">Diseñamos contigo, fabricamos en nuestro taller y cuidamos cada unión, cada canto, cada cajón. Y si el diseño ya es tuyo, lo hacemos realidad.</p>
+    </div>
+  </section>
+
+  <section class="wrap" id="a-medida" aria-labelledby="t-cocinas">
+
+    <article class="space" id="cocinas" aria-labelledby="t-cocinas">
+      <div class="space-head"><h3 id="t-cocinas">Cocinas</h3><span class="label">Cada cocina, en su color. Fórmica, roble o laca, con el canto siempre a la vista.</span></div>
+      <div class="mosaic" id="mosaic" aria-label="Mosaico animado de renders de cocinas Borde. en distintos colores y detalles."></div>
+    </article>
+
+    <article class="space" id="objetos-borde" aria-labelledby="t-objetos">
+      <div class="space-head"><h3 id="t-objetos">Objetos</h3><span class="label">Piezas que diseñamos y hacemos en el taller, explorando la materialidad del contrachapado y la fórmica.</span></div>
+      <div class="objs">
+        <figure class="obj"><video class="lazyv" muted loop playsinline preload="none" poster="media/pica-pica.jpg" aria-label="Una mano deja uvas en el pica-pica de contrachapado."><source src="media/pica-pica.mp4" type="video/mp4"></video><figcaption><span>Pica-pica</span><span class="label">Tabla para picar y compartir</span></figcaption></figure>
+        <figure class="obj"><span class="crop"><img decoding="async" data-slot="sal-pimienta" src="images/sal-pimienta.webp" alt="Sal y pimienta: Un par para la mesa." loading="lazy" style="object-position:100% 34%"></span><figcaption><span>Sal y pimienta</span><span class="label">Un par para la mesa</span></figcaption></figure>
+        <figure class="obj"><span class="crop"><img decoding="async" data-slot="estante-azul" src="images/estante-azul.webp" alt="Estante: Fórmica azul, canto de abedul." loading="lazy" style="object-position:100% 63%;transform-origin:100% 63%;transform:scale(2.1)"></span><figcaption><span>Estante</span><span class="label">Fórmica azul, canto de abedul</span></figcaption></figure>
+        <figure class="obj"><span class="crop"><img decoding="async" data-slot="reloj" src="images/reloj.webp" alt="Reloj: De mesa, en contrachapado." loading="lazy" style="object-position:46% 50%;transform-origin:46% 50%;transform:scale(1.1)"></span><figcaption><span>Reloj</span><span class="label">De mesa, en contrachapado</span></figcaption></figure>
+        <figure class="obj"><span class="crop"><img decoding="async" data-slot="macetas" src="images/explora-07.webp" alt="Estantería de contrachapado con fórmica amarilla y libros." loading="lazy" style="object-position:50% 50%"></span><figcaption><span>Estantería</span><span class="label">Contrachapado y fórmica de color</span></figcaption></figure>
+        <figure class="obj wide"><span class="crop"><img decoding="async" src="images/borde_prod/mesita-08.webp" alt="Dos mesitas de luz azules de fórmica con canto de abedul." loading="lazy" style="object-position:50% 78%"></span><figcaption><span>Mesita de luz</span><span class="label">Un cajón, cuatro patas</span></figcaption></figure>
+      </div>
+      <div class="row" style="margin-top:clamp(20px,2.4vw,32px)"><a class="btn btn-dark" href="#contacto" data-topic="Un objeto">Pregúntanos por nuestros productos</a></div>
+    </article>
+  </section>
+
+  <section class="detalle-band" aria-label="Detalle de una cocina grafito: cajón, canto de madera y horno.">
+    <video class="lazyv" muted loop playsinline preload="none" poster="media/detalle_grafito2.jpg" aria-hidden="true"><source src="media/detalle_grafito2.mp4" type="video/mp4"></video>
+    <span class="detalle-tag">El detalle está en el canto.</span>
+  </section>
+
+  <section class="wrap como" id="como-trabajamos" aria-labelledby="como-title">
+    <div class="como-head">
+      <span class="label">Cómo trabajamos</span>
+      <h2 class="light h-xl" id="como-title">De la primera charla a la instalación.</h2>
+      <p class="body">Diseñamos contigo o partimos de tu diseño. Lo fabricamos en nuestro taller y lo instalamos, codo a codo con tu arquitecto o interiorista.</p>
+    </div>
+    <ol class="como-steps">
+      <li><span class="num">01</span><strong>Nos conocemos</strong><span class="label">Vemos el espacio, cómo lo usas y qué necesitas.</span></li>
+      <li><span class="num">02</span><strong>Propuesta</strong><span class="label">Diseño, materiales, colores y presupuesto claro.</span></li>
+      <li><span class="num">03</span><strong>Ajustes</strong><span class="label">Afinamos juntos hasta que esté como lo imaginas.</span></li>
+      <li><span class="num">04</span><strong>Lo hacemos y lo instalamos</strong><span class="label">En nuestro taller, y lo montamos en tu casa.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap taller" id="taller" aria-labelledby="taller-title" style="padding-top:var(--section)">
+    <div class="terraza">
+      <figure><img decoding="async" src="images/taller-v4.webp" alt="Exe lijando una caja de fórmica azul en el taller." loading="lazy"></figure>
+      <div class="terraza-text">
+        <span class="label">El taller</span>
+        <h2 class="light" id="taller-title" style="margin:0;font-weight:300;font-size:clamp(40px,4.6vw,84px);line-height:.95;letter-spacing:-0.06em">Todo pasa por nuestras manos.</h2>
+        <p class="body">Cortamos, lijamos y montamos cada pieza en nuestro taller de Barcelona.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pro" aria-labelledby="pro-title">
+    <div class="pro-band wrap">
+      <div class="pro-text">
+        <span class="label">Para estudios</span>
+        <h2 class="light h-xl" id="pro-title">¿Eres arquitecto o interiorista?</h2>
+        <p class="body">Ejecutamos tus diseños de cocinas, armarios y baños tal como los pensaste. Fabricación propia en Barcelona, sin intermediarios.</p>
+        <div class="row"><a class="btn btn-light" href="#contacto">Hablemos</a></div>
+      </div>
+      <img decoding="async" class="pro-draw" src="images/dibujo-cocina.webp" alt="Dibujo en línea de una cocina de Borde.: muebles bajos con cajones, horno, placa, fregadero, muebles altos y campana." loading="lazy">
+    </div>
+  </section>
+
+
+  <section class="talk wrap" id="contacto" aria-labelledby="talk-title">
+    <div class="talk-copy">
+      <div>
+        <span class="label" style="display:block;margin-bottom:14px">¿Te ha gustado lo que has visto?</span>
+        <h2 class="light h-l" id="talk-title">Cuéntanos tu proyecto.</h2>
+      </div>
+      <p class="body" style="margin:0">Dinos qué espacio es, unas medidas aproximadas y para cuándo lo necesitas, y te respondemos.</p>
+      <div class="contact-line"><span id="mailText">hola@borde.studio</span><button class="copy-btn" id="copyMail" type="button">Copiar</button></div>
+      <div class="row"><a class="btn btn-light" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+    <form class="talk-form" id="talkForm" novalidate>
+      <label>Nombre<input id="f-name" name="name" type="text" autocomplete="name"></label>
+      <label>Email<input id="f-email" name="email" type="email" autocomplete="email"></label>
+      <label class="full">Qué quieres hacer<select id="f-topic" name="topic"><option>Una cocina</option><option>Un mueble a medida</option><option>Un objeto</option><option>Soy arquitecto o interiorista</option><option>Otra cosa</option></select></label>
+      <label class="full">Mensaje<textarea id="f-msg" name="message" rows="5" placeholder="Medidas aproximadas, plazo, fotos o planos si los tienes."></textarea></label>
+      <button class="btn btn-dark full" type="submit">Enviar</button>
+      <p class="form-note" id="formNote" role="status" hidden></p>
+    </form>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <footer class="wrap" style="padding-bottom:max(8px,env(safe-area-inset-bottom,0px))">
+    <div class="logob-anim">
+      <video id="logoVideo" muted loop playsinline preload="metadata" aria-label="La B de Borde. se agranda, muestra el nombre y vuelve a ser B."><source src="media/logo_b_v4.mp4" type="video/mp4"></video>
+      <svg class="logob" viewBox="0 0 237.2 110.5" role="img" aria-label="Borde."><path fill="currentColor" fill-rule="evenodd" d="M205.8 110.5 L0.03 110.5 L-0 0 L204.4 -0.07 L209.4 0.27 L214 1.07 L217.9 2.19 L219.9 2.96 L222.3 4.08 L223.9 4.97 L225.9 6.28 L227.7 7.68 L229.14 9 L230.54 10.5 L231.73 12 L233.63 15 L235.04 18.2 L235.63 20.1 L236.13 22.4 L236.53 25.7 L236.53 31.7 L236.14 35.1 L235.32 38.4 L234.13 41.2 L232.52 43.8 L230.24 46.6 L229.2 47.62 L227.6 48.92 L226.1 49.93 L223.5 51.43 L221.8 52.24 L219.7 53.05 L219.67 55.8 L222.1 56.67 L224.3 57.68 L226.6 58.98 L228.8 60.48 L230.3 61.78 L231.81 63.4 L233.34 65.4 L234.53 67.3 L235.32 68.9 L236.14 71.2 L236.73 73.7 L237.03 75.8 L237.2 78.2 L237.23 81.8 L237.13 84 L236.82 86.7 L236.32 89.2 L235.54 91.8 L234.54 94.2 L233.53 96.1 L232.22 98.1 L230.63 100.1 L229.2 101.62 L226.9 103.61 L224.9 105.03 L222.5 106.42 L220.1 107.54 L217.2 108.61 L214.6 109.33 L211.7 109.92 L208.5 110.33 L205.8 110.5Z M33 103.4 L35.6 103.23 L38.2 102.73 L40.7 101.84 L42.6 100.83 L44.2 99.64 L45.94 97.8 L47.1 96 L47.94 94 L48.33 92.5 L48.53 91.1 L48.6 87.8 L48.33 85.5 L47.64 83.3 L46.43 81.3 L44.7 79.49 L43.7 78.77 L42.3 77.98 L40.17 77.1 L40.17 75.8 L42.5 74.73 L43.9 73.85 L44.8 73.12 L46.44 71.2 L47.22 69.9 L47.64 68.9 L48.03 67.5 L48.23 66.2 L48.3 63 L47.93 60.3 L47.13 58 L46.41 56.7 L45.53 55.5 L44.4 54.32 L43.1 53.27 L41.3 52.18 L40.2 51.68 L38.5 51.08 L36.8 50.67 L34.8 50.37 L32.7 50.25 L8.4 50.27 L8.39 103.4 L33 103.4Z M138.1 104.4 L139.8 104.22 L141.2 103.93 L142.4 103.54 L143.5 103.03 L144.6 102.33 L146 101.22 L146.92 100.3 L147.95 98.9 L148.1 98.85 L149.37 98.9 L149.4 103.41 L158.74 103.4 L158.7 50.25 L149.23 50.3 L149.2 70.04 L147.8 70.03 L146.6 68.42 L145.2 67.16 L143.6 66.2 L141.5 65.36 L139.2 64.87 L137.1 64.7 L135.4 64.7 L133 64.97 L131 65.47 L129 66.26 L127 67.37 L125.5 68.49 L123.76 70.2 L122.67 71.6 L121.38 73.7 L120.56 75.5 L119.86 77.7 L119.37 80.2 L119.15 82.8 L119.17 86.9 L119.47 89.6 L119.97 91.9 L120.87 94.4 L121.97 96.5 L123.37 98.5 L124.9 100.14 L126.8 101.65 L128.9 102.84 L131.1 103.72 L133.2 104.23 L135 104.45 L138.1 104.4Z M32.1 72.1 L18.4 72.13 L18.37 59.4 L32.1 59.37 L33.4 59.57 L34.5 59.88 L35.7 60.47 L36.56 61.1 L37.22 61.8 L37.72 62.6 L38.22 64.2 L38.3 66.5 L38.23 67.2 L37.94 68.3 L37.62 69 L37.06 69.8 L36.3 70.54 L35.6 71.03 L34 71.74 L32.1 72.1Z M73.2 104.4 L74.9 104.23 L77.3 103.74 L79.5 103.03 L81.5 102.13 L83.5 100.93 L84.8 99.92 L86.3 98.46 L87.42 97.1 L88.42 95.6 L89.44 93.6 L90.03 92 L90.53 90.1 L90.83 88.3 L91 86 L91 83.2 L90.83 80.9 L90.43 78.6 L89.94 76.9 L89.32 75.3 L88.43 73.6 L87.14 71.7 L86.02 70.4 L84.7 69.17 L83.4 68.18 L81.9 67.26 L80.1 66.38 L78.5 65.78 L76.2 65.17 L74.4 64.87 L72.2 64.7 L70.3 64.7 L68.1 64.87 L66.3 65.17 L64.1 65.76 L62.2 66.48 L60.6 67.27 L59 68.26 L57.6 69.36 L56.14 70.8 L55.07 72.1 L53.97 73.8 L53.16 75.4 L52.48 77.2 L52.07 78.7 L51.57 82.1 L51.53 86.1 L51.67 88.1 L51.97 90 L52.46 91.9 L53.08 93.6 L53.87 95.2 L54.88 96.8 L55.98 98.2 L57.4 99.64 L58.6 100.62 L60.1 101.62 L61.8 102.52 L63.8 103.32 L65.2 103.74 L67.6 104.23 L69.4 104.43 L73.2 104.4Z M184.9 104.4 L187.2 104.13 L189.6 103.54 L191.3 102.84 L193.6 101.54 L195.2 100.33 L196.74 98.8 L198.33 96.8 L199.33 95.3 L199.66 94.6 L192 90.57 L191.88 90.6 L190.83 92.4 L189.5 93.96 L188.5 94.83 L187.2 95.52 L185.7 95.93 L183.6 96.15 L182.2 96.13 L180 95.73 L178.7 95.24 L177.3 94.44 L176.26 93.6 L175.17 92.4 L174.48 91.3 L173.97 90.1 L173.57 88.3 L173.53 87.4 L200.9 87.37 L200.93 83 L200.73 80.7 L200.33 78.5 L199.71 76.4 L198.92 74.5 L198.23 73.2 L197.24 71.7 L196.11 70.3 L195 69.18 L193.5 67.96 L192.3 67.17 L190.8 66.37 L189.4 65.79 L187.2 65.16 L185.6 64.87 L183.5 64.7 L181.7 64.7 L179.6 64.87 L177.4 65.27 L176 65.67 L174.4 66.27 L172.6 67.18 L171.2 68.08 L169.7 69.28 L168.58 70.4 L167.16 72.2 L166.18 73.8 L165.46 75.3 L164.76 77.2 L164.37 78.7 L163.87 82.1 L163.8 85.3 L163.97 88.1 L164.36 90.4 L164.79 92 L165.37 93.6 L166.18 95.3 L166.96 96.6 L168.07 98.1 L169.2 99.34 L170.8 100.73 L172.6 101.93 L173.9 102.62 L175.6 103.32 L177.3 103.83 L179.2 104.22 L181 104.43 L184.9 104.4Z M105.57 103.4 L105.6 81.3 L105.77 79.9 L106.09 78.7 L106.85 77.2 L107.74 76.2 L109.2 75.17 L110.3 74.68 L111.8 74.27 L113.2 74.1 L118.6 74.1 L118.6 65.6 L113 65.65 L111.7 65.86 L110.7 66.16 L109.4 66.77 L108.4 67.54 L107.46 68.7 L106.8 70 L105.5 70 L105.43 69.9 L105.4 65.77 L96.05 65.8 L96.07 103.4 L105.57 103.4Z M140.2 96.1 L138.1 96.13 L135.8 95.72 L133.7 94.84 L132.1 93.72 L130.68 92.2 L129.75 90.6 L129.07 88.6 L128.77 86.9 L128.67 84 L128.87 81.6 L129.48 79.2 L130.45 77.3 L130.97 76.6 L131.94 75.6 L133.8 74.27 L135.7 73.48 L137.8 73.07 L140 73.05 L142 73.37 L143.2 73.76 L144.3 74.27 L145.8 75.28 L147.04 76.5 L148.2 78.3 L148.93 80.3 L149.33 82.7 L149.35 86.1 L149.12 88 L148.53 90.1 L147.53 92 L146.3 93.42 L145.3 94.24 L144.2 94.93 L142.3 95.71 L140.2 96.1Z M191.2 80.25 L173.6 80.2 L173.98 78.6 L174.77 76.9 L175.58 75.8 L176.8 74.67 L178.1 73.9 L179.6 73.36 L181.3 73.07 L183.1 73.03 L184.6 73.18 L186.1 73.56 L187.6 74.26 L188.7 75.06 L189.83 76.3 L190.53 77.5 L191.02 78.9 L191.2 80.25Z M71.6 96 L69.3 95.85 L67.6 95.43 L65.7 94.53 L64.22 93.4 L62.97 92 L61.98 90.2 L61.37 88.2 L61.07 85.8 L61.07 83.4 L61.17 82.2 L61.48 80.5 L62.15 78.6 L63.17 76.9 L64.8 75.27 L66.5 74.2 L68.5 73.48 L70.8 73.17 L72.9 73.27 L75.1 73.79 L76.6 74.48 L78.2 75.64 L79.53 77.1 L80.43 78.7 L81.12 80.8 L81.43 83 L81.43 86.1 L81.13 88.3 L80.84 89.4 L80.32 90.7 L79.33 92.3 L77.7 93.92 L75.9 95.03 L73.9 95.72 L71.6 96Z M32.2 94.3 L18.4 94.31 L18.4 81.26 L32.5 81.27 L33.8 81.49 L35 81.87 L36 82.37 L36.8 82.96 L37.33 83.5 L37.94 84.4 L38.32 85.3 L38.53 86.2 L38.6 88.6 L38.23 90.5 L37.44 91.9 L36.2 93.03 L35.3 93.53 L34.3 93.92 L32.2 94.3Z M212.4 104.4 L213.7 104.11 L215 103.53 L216.4 102.44 L217.33 101.3 L217.93 100.1 L218.23 99.1 L218.42 97.3 L218.33 96 L217.91 94.4 L217.23 93.1 L216.3 92.02 L215.4 91.28 L214.3 90.67 L213.1 90.27 L211.8 90.07 L209.9 90.17 L208.4 90.58 L207.4 91.07 L206.06 92.1 L205.07 93.3 L204.36 94.8 L204.07 96.1 L204 97.6 L204.17 99 L204.58 100.3 L205.17 101.4 L206.02 102.4 L207 103.22 L208.1 103.84 L209.6 104.32 L210.8 104.47 L212.4 104.4Z"/></svg>
+    </div>
+    <div class="foot">
+      <div><span class="label">Borde.</span><a href="#a-medida">A medida</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#contacto">Contacto</a><a href="info.html#nosotros">Nosotros</a></div>
+      <div><span class="label">Ayuda</span><a href="info.html#preguntas">Preguntas frecuentes</a><a href="info.html#garantia">Garantía (2 años)</a><a href="info.html#cuidados">Cuidados</a></div>
+      <div><span class="label">Síguenos</span><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://www.pinterest.com/" target="_blank" rel="noopener">Pinterest</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><span class="label">Legal</span><a href="info.html#aviso-legal">Aviso legal</a><a href="info.html#privacidad">Privacidad y cookies</a><span class="label" style="margin-top:10px">© Borde. Hecho a mano en Barcelona.</span></div>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var v=document.getElementById('heroVideo'), t=document.getElementById('heroToggle');
+  var portrait=window.matchMedia('(max-aspect-ratio: 1/1)');
+  function pick(){
+    var want=portrait.matches?'media/hero_x3_4x5.mp4':'media/hero_x7_16x9.mp4';
+    var poster=portrait.matches?'media/poster_x1_4x5.jpg':'media/poster_x1_16x9.jpg';
+    if(v.getAttribute('data-src')===want) return;
+    v.setAttribute('data-src',want); v.poster=poster;
+    v.innerHTML='<source src="'+want+'" type="video/mp4">'; v.load();
+    if(t.getAttribute('aria-pressed')!=='true'){ var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  }
+  pick(); (portrait.addEventListener?portrait.addEventListener('change',pick):portrait.addListener(pick));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  function setPaused(paused){ if(paused){v.pause();t.textContent=(window.bT?bT('Reproducir'):'Reproducir');t.setAttribute('aria-pressed','true');} else {var p=v.play(); if(p&&p.catch)p.catch(function(){}); t.textContent=(window.bT?bT('Pausar'):'Pausar');t.setAttribute('aria-pressed','false');} }
+  if(reduce.matches) setPaused(true);
+  t.addEventListener('click',function(){ setPaused(t.getAttribute('aria-pressed')!=='true'); });
+
+  var head=document.querySelector('.site-head');
+  function onScroll(){ head.classList.toggle('scrolled', window.scrollY>40); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  document.getElementById('copyMail').addEventListener('click',function(e){
+    var txt=document.getElementById('mailText').textContent, b=e.currentTarget;
+    function sel(){ var r=document.createRange(); r.selectNodeContents(document.getElementById('mailText')); var s=getSelection(); s.removeAllRanges(); s.addRange(r); }
+    try{ navigator.clipboard.writeText(txt).then(function(){ b.textContent=(window.bT?bT('Copiado'):'Copiado'); setTimeout(function(){b.textContent=(window.bT?bT('Copiar'):'Copiar');},1600); }, sel); }catch(err){ sel(); }
+  });
+  document.querySelectorAll('.hs').forEach(function(b){ b.addEventListener('click',function(){ var open=b.getAttribute('data-open')==='true'; document.querySelectorAll('.hs[data-open="true"]').forEach(function(o){o.removeAttribute('data-open');}); if(!open) b.setAttribute('data-open','true'); }); });
+  // Intro: no se puede scrollear hasta que termina la animación de la B (o 8 s como máximo)
+  var root=document.documentElement, locked=false, INTRO_END=3.6;
+  function stop(e){ if(locked) e.preventDefault(); }
+  function keys(e){ if(locked && [' ','Spacebar','PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].indexOf(e.key)>-1) e.preventDefault(); }
+  function unlock(){ if(!locked) return; locked=false; root.classList.remove('intro-lock'); window.removeEventListener('wheel',stop); window.removeEventListener('touchmove',stop); window.removeEventListener('keydown',keys); }
+  if(!reduce.matches){
+    if('scrollRestoration' in history) history.scrollRestoration='manual';
+    window.scrollTo(0,0);
+    locked=true; root.classList.add('intro-lock');
+    window.addEventListener('wheel',stop,{passive:false}); window.addEventListener('touchmove',stop,{passive:false}); window.addEventListener('keydown',keys);
+    v.addEventListener('timeupdate',function(){ if(v.currentTime>=INTRO_END) unlock(); });
+    setTimeout(unlock,6000);
+    t.addEventListener('click',unlock);
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){ a.addEventListener('click',unlock); });
+  }
+  var hero=document.querySelector('.hero');
+  function brand(){ var tt=v.currentTime, d=v.duration||26; var on=(tt<3.6); hero.classList.toggle('is-brand',on); head.classList.remove('on-dark'); }
+  v.addEventListener('timeupdate',brand);
+  var lv=document.getElementById('logoVideo');
+  if(lv && 'IntersectionObserver' in window && !reduce.matches){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ var p=lv.play(); if(p&&p.catch)p.catch(function(){});} else lv.pause(); }); },{threshold:.4}).observe(lv); }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click',function(){ document.querySelectorAll('.lang button').forEach(function(o){o.setAttribute('aria-pressed','false');}); b.setAttribute('aria-pressed','true'); }); });
+  document.getElementById('talkForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value.trim();}, note=document.getElementById('formNote');
+    var name=g('f-name'), mail=g('f-email'), topic=g('f-topic'), msg=g('f-msg');
+    if(!name||!/^\S+@\S+\.\S+$/.test(mail)||!msg){ note.textContent=bT('Completa tu nombre, un email válido y el mensaje.'); note.hidden=false; return; }
+    var btn=e.target.querySelector('button[type=submit]'), hp=document.getElementById('f-web');
+    if(hp&&hp.value) return;
+    btn.disabled=true; note.textContent=bT('Enviando…'); note.hidden=false;
+    fetch('https://formsubmit.co/ajax/hola@borde.studio',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'Web Borde: '+topic+' · '+name,_template:'table',_captcha:'false',_replyto:mail,Nombre:name,Email:mail,'Qué quiere hacer':topic,Mensaje:msg})})
+    .then(function(r){ return r.json().then(function(j){ if(!r.ok||String(j.success)!=='true') throw 0; }); })
+    .then(function(){ e.target.reset(); note.textContent=bT('Gracias. Recibimos tu mensaje y te respondemos pronto.'); })
+    .catch(function(){
+      var body='Nombre: '+name+'\nEmail: '+mail+'\nQué quiero hacer: '+topic+'\n\n'+msg;
+      location.href='mailto:hola@borde.studio?subject='+encodeURIComponent('Presupuesto: '+topic)+'&body='+encodeURIComponent(body);
+      note.textContent=bT('No pudimos enviarlo desde aquí. Se abrirá tu correo con el mensaje listo; si no, escríbenos a hola@borde.studio.');
+    })
+    .then(function(){ btn.disabled=false; });
+  });
+})();
+</script>
+<script>
+(function(){
+  var g=document.getElementById('mosaic'); if(!g) return;
+  var IM=['k001.webp', 'k002.webp', 'k003.webp', 'k004.webp', 'k005.webp', 'k007.webp', 'k008.webp', 'k009.webp', 'k010.webp', 'k011.webp', 'k012.webp', 'k013.webp', 'k014.webp', 'k015.webp', 'k016.webp', 'k017.webp', 'k018.webp', 'k019.webp', 'k020.webp', 'k021.webp', 'k022.webp', 'k023.webp', 'k024.webp', 'k025.webp', 'k026.webp', 'k027.webp', 'k029.webp'], COL=['#303B56','#A24617','#4C5030','#CE8A39','#DACFBE','#E8E4DC','#58544C'];
+  var FP={"k001":[18,36,290],"k002":[96,70,160],"k003":[69,34,160],"k004":[86,36,250],"k005":[75,33,220],"k007":[50,55,100],"k008":[50,55,100],"k009":[64,32,160],"k010":[81,56,160],"k011":[83,58,160],"k012":[98,55,100],"k013":[62,42,100],"k014":[62,42,100],"k015":[61,43,100],"k016":[62,43,100],"k017":[61,6,160],"k018":[50,55,160],"k019":[50,55,160],"k020":[67,21,160],"k021":[65,22,160],"k022":[71,37,160],"k023":[66,33,160],"k024":[66,36,160],"k025":[50,55,160],"k026":[50,55,160],"k027":[59,15,160],"k029":[73,53,160]}, FK=Object.keys(FP);
+  var BAG=[],LAST='',FM={naranja:'003 004 005 007 008 009 015',azul:'011 014 025',grafito:'010 016 026 027 029',crema:'001 002'}; function FAM(k){for(var n in FM){if(FM[n].indexOf(k.slice(1))>-1)return n;}return 'madera';}
+  var cols=0,tiles=[];
+  function pick(img){ if(!img&&Math.random()<.3) return {c:COL[Math.random()*COL.length|0]};
+    if(!BAG.length){BAG=FK.slice().sort(function(){return Math.random()-.5;});} var k=BAG.shift(); if(FAM(k)===LAST&&BAG.length){BAG.push(k);k=BAG.shift();} LAST=FAM(k); var f=FP[k]; return {u:k+'.webp',x:f[0],y:f[1],z:f[2]}; }
+  function paint(el,o){ el.style.backgroundImage=o.u?'url(images/mosaico/'+o.u+')':'none'; el.style.backgroundColor=o.c||'transparent';
+    el.style.backgroundSize=o.u?('auto '+o.z+'%'):''; el.style.backgroundPosition=o.x+'% '+o.y+'%'; }
+  function build(){ var c=innerWidth<=760?4:8; if(c===cols) return; cols=c; g.innerHTML=''; tiles=[];
+    var rows=Math.max(3,Math.round(c*9/16)), lw=2, lh=1, lc=(c-lw)/2+1, lr=Math.floor((rows-lh)/2)+1;
+    var L=document.createElement('div'); L.className='mlogo'; L.style.gridColumn=lc+' / span '+lw; L.style.gridRow=lr+' / span '+lh;
+    var svg=document.querySelector('footer .logob'); if(svg){ var cl=svg.cloneNode(true); cl.removeAttribute('class'); L.appendChild(cl); }
+    g.appendChild(L);
+    for(var i=0;i<c*rows-lw*lh;i++){ var t=document.createElement('div'); t.className='t';
+      var a=document.createElement('i'),b=document.createElement('i'); t.appendChild(a); t.appendChild(b); a.className='on'; g.appendChild(t); var T={el:t,a:a,b:b,c:false}; tiles.push(T); var o=pickFor(T); T.c=!!o.c; paint(a,o); } }
+  function pickFor(T){ var o=pick(); if(!o.c) return o; var x=T.el.offsetLeft,y=T.el.offsetTop,w=T.el.offsetWidth,h=T.el.offsetHeight;
+    for(var i=0;i<tiles.length;i++){ var U=tiles[i]; if(U===T||!U.c) continue; var dx=Math.abs(U.el.offsetLeft-x),dy=Math.abs(U.el.offsetTop-y);
+      if((dx<3&&Math.abs(dy-h)<4)||(dy<3&&Math.abs(dx-w)<4)) return pick(true); } return o; }
+  function flip(t){ var o=pickFor(t); t.c=!!o.c; paint(t.b,o); t.b.classList.add('on'); t.a.classList.remove('on'); var x=t.a; t.a=t.b; t.b=x; }
+  function swap(){ for(var k=0;k<2;k++) flip(tiles[Math.random()*tiles.length|0]); }
+  build(); addEventListener('resize',build);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var id=null; new IntersectionObserver(function(e){ if(e[0].isIntersecting){ if(!id){ id=setInterval(swap,300); } } else { clearInterval(id); id=null; } },{threshold:.15}).observe(g);
+})();
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* reveal */
+})();
+</script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var sec=document.getElementById('stmt'), p=document.getElementById('stmtText'); if(!sec||!p) return;
+  p.innerHTML=p.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>';}).join(' ');
+  sec.classList.add('on');
+  var ws=p.querySelectorAll('.w'), raf=0;
+  window.bStmt=function(){ ws=p.querySelectorAll('.w'); up(); };
+  function up(){ raf=0; var r=sec.getBoundingClientRect(), max=sec.offsetHeight-innerHeight, t=Math.min(1,Math.max(0,(-r.top)/max)), n=Math.round(t*1.25*ws.length);
+    for(var i=0;i<ws.length;i++) ws[i].classList.toggle('lit',i<n); }
+  addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(up); },{passive:true}); up();
+})();
+</script>
+<script>
+(function(){
+  var D={"ca": {"A medida": "A mida", "Cómo trabajamos": "Com treballem", "Contacto": "Contacte", "Cocinas y muebles pensados para cómo vives.": "Cuines i mobles pensats per a com vius.", "Diseñamos y fabricamos en nuestro taller de Barcelona.": "Dissenyem i fabriquem al nostre taller de Barcelona.", "Pide presupuesto": "Demana pressupost", "Pausar": "Pausa", "Reproducir": "Reprodueix", "Diseñamos contigo, fabricamos en nuestro taller y cuidamos cada unión, cada canto, cada cajón. Y si el diseño ya es tuyo, lo hacemos realidad.": "Dissenyem amb tu, fabriquem al nostre taller i cuidem cada unió, cada cantell, cada calaix. I si el disseny ja és teu, el fem realitat.", "Lo que se hace en una reforma, hecho con detalle.": "El que es fa en una reforma, fet amb detall.", "Cocinas": "Cuines", "Objetos": "Objectes", "Colores y detalles": "Colors i detalls", "Naranja, grafito, roble, azul. De lejos y de cerca.": "Taronja, grafit, roure, blau. De lluny i de prop.", "Hecho · Barcelona": "Fet · Barcelona", "Una terraza que también es quincho. Había que esconder la lavadora y el agua, tener tres cajones y un fregadero para después de la barbacoa.": "Una terrassa que també és racó de barbacoa. Calia amagar la rentadora i l'aigua, tenir tres calaixos i una pica per a després de la brasa.", "Un solo mueble, a la medida del rincón. Fórmica azul, canto de abedul y nada a la vista que no tenga que estar.": "Un sol moble, a la mida del racó. Fòrmica blava, cantell de bedoll i res a la vista que no hi hagi de ser.", "Piezas que diseñamos y hacemos en el taller, con los mismos materiales que nuestras cocinas.": "Peces que dissenyem i fem al taller, amb els mateixos materials que les nostres cuines.", "Pica-pica": "Pica-pica", "Tabla para picar y compartir": "Taula per picar i compartir", "Sal y pimienta": "Sal i pebre", "Un par para la mesa": "Un parell per a la taula", "Estante": "Prestatge", "Fórmica azul, canto de abedul": "Fòrmica blava, cantell de bedoll", "Mesita de luz": "Tauleta de nit", "Un cajón, cuatro patas": "Un calaix, quatre potes", "Reloj": "Rellotge", "De mesa, en contrachapado": "De taula, en contraxapat", "Estantería": "Prestatgeria", "Contrachapado y fórmica de color": "Contraxapat i fòrmica de color", "Espejo": "Mirall", "Con estante y ganchos": "Amb prestatge i penjadors", "El detalle está en el canto.": "El detall és al cantell.", "De la primera charla a la instalación.": "De la primera xerrada a la instal·lació.", "Diseñamos contigo o partimos de tu diseño. Lo fabricamos en nuestro taller y lo instalamos, codo a codo con tu arquitecto o interiorista.": "Dissenyem amb tu o partim del teu disseny. El fabriquem al nostre taller i l'instal·lem, colze a colze amb el teu arquitecte o interiorista.", "Nos conocemos": "Ens coneixem", "Vemos el espacio, cómo lo usas y qué necesitas.": "Veiem l'espai, com l'utilitzes i què necessites.", "Propuesta": "Proposta", "Diseño, materiales, colores y presupuesto claro.": "Disseny, materials, colors i pressupost clar.", "Ajustes": "Ajustos", "Afinamos juntos hasta que esté como lo imaginas.": "Ho afinem junts fins que sigui com t'ho imagines.", "Lo hacemos y lo instalamos": "Ho fem i ho instal·lem", "En nuestro taller, y lo montamos en tu casa.": "Al nostre taller, i ho muntem a casa teva.", "El taller": "El taller", "Todo pasa por nuestras manos.": "Tot passa per les nostres mans.", "Cortamos, lijamos y montamos cada pieza en nuestro taller de Barcelona.": "Tallem, polim i muntem cada peça al nostre taller de Barcelona.", "Para estudios": "Per a estudis", "¿Eres arquitecto o interiorista?": "Ets arquitecte o interiorista?", "Ejecutamos tus diseños de cocinas, armarios y baños tal como los pensaste. Fabricación propia en Barcelona, sin intermediarios.": "Executem els teus dissenys de cuines, armaris i banys tal com els vas pensar. Fabricació pròpia a Barcelona, sense intermediaris.", "Hablemos": "Parlem", "Pide presupuesto.": "Demana pressupost.", "Cuéntanos qué espacio quieres hacer, las medidas aproximadas y para cuándo. Te respondemos con una primera idea.": "Explica'ns quin espai vols fer, les mides aproximades i per a quan. Et responem amb una primera idea.", "Copiar": "Copia", "Copiado": "Copiat", "Nombre": "Nom", "Email": "Correu", "Qué quieres hacer": "Què vols fer", "Mensaje": "Missatge", "Una cocina": "Una cuina", "Un mueble a medida": "Un moble a mida", "Un objeto": "Un objecte", "Soy arquitecto o interiorista": "Soc arquitecte o interiorista", "Otra cosa": "Una altra cosa", "Enviar": "Envia", "Medidas aproximadas, plazo, fotos o planos si los tienes.": "Mides aproximades, termini, fotos o plànols si en tens.", "Completa tu nombre, un email válido y el mensaje.": "Omple el nom, un correu vàlid i el missatge.", "Se abrirá tu programa de correo con el mensaje listo para enviar. Si no se abre, escríbenos a hola@borde.studio.": "S'obrirà el teu programa de correu amb el missatge a punt per enviar. Si no s'obre, escriu-nos a hola@borde.studio.", "Nosotros": "Nosaltres", "Ayuda": "Ajuda", "Preguntas frecuentes": "Preguntes freqüents", "Garantía (2 años)": "Garantia (2 anys)", "Cuidados": "Cura", "Síguenos": "Segueix-nos", "Legal": "Legal", "Aviso legal": "Avís legal", "Privacidad y cookies": "Privacitat i galetes", "© Borde. Hecho a mano en Barcelona.": "© Borde. Fet a mà a Barcelona.", "El borde lo es todo.": "La vora ho és tot.", "Cocinas y muebles a medida, diseñados y fabricados en Barcelona.": "Cuines i mobles a mida, dissenyats i fabricats a Barcelona.", "Hablemos de tu proyecto": "Parlem del teu projecte", "Del mueble más grande al objeto más pequeño.": "Del moble més gran a l'objecte més petit.", "Lo que hacemos": "El que fem", "Cada cocina, en su color. Fórmica, roble o laca, con el canto siempre a la vista.": "Cada cuina, en el seu color. Fòrmica, roure o laca, amb el cantell sempre a la vista.", "Piezas que diseñamos y hacemos en el taller, explorando la materialidad del contrachapado y la fórmica.": "Peces que dissenyem i fem al taller, explorant la materialitat del contraxapat i la fòrmica.", "Qué espacio, medidas aproximadas y para cuándo. Te respondemos en 48 h con una primera idea.": "Quin espai, mides aproximades i per a quan. Et responem en 48 h amb una primera idea.", "Cuéntanos tu proyecto.": "Explica'ns el teu projecte.", "Pregúntanos por nuestros productos": "Pregunta'ns pels nostres productes", "¿Te ha gustado lo que has visto?": "T'ha agradat el que has vist?", "Dinos qué espacio es, unas medidas aproximadas y para cuándo lo necesitas, y te respondemos.": "Explica'ns quin espai és, unes mides aproximades i per a quan el necessites, i et responem.", "Enviando…": "S'està enviant…", "Gracias. Recibimos tu mensaje y te respondemos pronto.": "Gràcies. Hem rebut el teu missatge i et responem aviat.", "No pudimos enviarlo desde aquí. Se abrirá tu correo con el mensaje listo; si no, escríbenos a hola@borde.studio.": "No l'hem pogut enviar des d'aquí. S'obrirà el teu correu amb el missatge a punt; si no, escriu-nos a hola@borde.studio."}, "en": {"A medida": "Made to measure", "Cómo trabajamos": "How we work", "Contacto": "Contact", "Cocinas y muebles pensados para cómo vives.": "Kitchens and furniture designed around how you live.", "Diseñamos y fabricamos en nuestro taller de Barcelona.": "Designed and made in our Barcelona workshop.", "Pide presupuesto": "Get a quote", "Pausar": "Pause", "Reproducir": "Play", "Diseñamos contigo, fabricamos en nuestro taller y cuidamos cada unión, cada canto, cada cajón. Y si el diseño ya es tuyo, lo hacemos realidad.": "We design with you, build in our workshop and care for every joint, every edge, every drawer. And if the design is already yours, we make it real.", "Lo que se hace en una reforma, hecho con detalle.": "What goes into a renovation, made with care.", "Cocinas": "Kitchens", "Objetos": "Objects", "Colores y detalles": "Colours and details", "Naranja, grafito, roble, azul. De lejos y de cerca.": "Orange, graphite, oak, blue. From afar and up close.", "Hecho · Barcelona": "Built · Barcelona", "Una terraza que también es quincho. Había que esconder la lavadora y el agua, tener tres cajones y un fregadero para después de la barbacoa.": "A terrace that doubles as a barbecue spot. The washing machine and plumbing had to disappear, with three drawers and a sink for after the grill.", "Un solo mueble, a la medida del rincón. Fórmica azul, canto de abedul y nada a la vista que no tenga que estar.": "One piece, made to fit the corner. Blue laminate, birch edges and nothing on show that shouldn't be.", "Piezas que diseñamos y hacemos en el taller, con los mismos materiales que nuestras cocinas.": "Pieces we design and make in the workshop, with the same materials as our kitchens.", "Pica-pica": "Pica-pica", "Tabla para picar y compartir": "A board for sharing plates", "Sal y pimienta": "Salt and pepper", "Un par para la mesa": "A pair for the table", "Estante": "Shelf", "Fórmica azul, canto de abedul": "Blue laminate, birch edge", "Mesita de luz": "Bedside table", "Un cajón, cuatro patas": "One drawer, four legs", "Reloj": "Clock", "De mesa, en contrachapado": "Table clock in plywood", "Estantería": "Shelving", "Contrachapado y fórmica de color": "Plywood and coloured laminate", "Espejo": "Mirror", "Con estante y ganchos": "With shelf and hooks", "El detalle está en el canto.": "The detail is in the edge.", "De la primera charla a la instalación.": "From first chat to installation.", "Diseñamos contigo o partimos de tu diseño. Lo fabricamos en nuestro taller y lo instalamos, codo a codo con tu arquitecto o interiorista.": "We design with you or start from your design. We make it in our workshop and install it, side by side with your architect or interior designer.", "Nos conocemos": "We meet", "Vemos el espacio, cómo lo usas y qué necesitas.": "We look at the space, how you use it and what you need.", "Propuesta": "Proposal", "Diseño, materiales, colores y presupuesto claro.": "Design, materials, colours and a clear quote.", "Ajustes": "Refine", "Afinamos juntos hasta que esté como lo imaginas.": "We fine-tune it together until it's what you pictured.", "Lo hacemos y lo instalamos": "We make and install it", "En nuestro taller, y lo montamos en tu casa.": "In our workshop, then fitted in your home.", "El taller": "The workshop", "Todo pasa por nuestras manos.": "Everything passes through our hands.", "Cortamos, lijamos y montamos cada pieza en nuestro taller de Barcelona.": "We cut, sand and assemble every piece in our Barcelona workshop.", "Para estudios": "For studios", "¿Eres arquitecto o interiorista?": "Are you an architect or interior designer?", "Ejecutamos tus diseños de cocinas, armarios y baños tal como los pensaste. Fabricación propia en Barcelona, sin intermediarios.": "We build your kitchen, wardrobe and bathroom designs exactly as you drew them. Made in-house in Barcelona, no middlemen.", "Hablemos": "Let's talk", "Pide presupuesto.": "Get a quote.", "Cuéntanos qué espacio quieres hacer, las medidas aproximadas y para cuándo. Te respondemos con una primera idea.": "Tell us about the space, rough measurements and timing. We'll reply with a first idea.", "Copiar": "Copy", "Copiado": "Copied", "Nombre": "Name", "Email": "Email", "Qué quieres hacer": "What would you like", "Mensaje": "Message", "Una cocina": "A kitchen", "Un mueble a medida": "Custom furniture", "Un objeto": "An object", "Soy arquitecto o interiorista": "I'm an architect or interior designer", "Otra cosa": "Something else", "Enviar": "Send", "Medidas aproximadas, plazo, fotos o planos si los tienes.": "Rough measurements, timing, photos or plans if you have them.", "Completa tu nombre, un email válido y el mensaje.": "Please add your name, a valid email and a message.", "Se abrirá tu programa de correo con el mensaje listo para enviar. Si no se abre, escríbenos a hola@borde.studio.": "Your email app will open with the message ready to send. If it doesn't, write to hola@borde.studio.", "Nosotros": "About", "Ayuda": "Help", "Preguntas frecuentes": "FAQ", "Garantía (2 años)": "Guarantee (2 years)", "Cuidados": "Care", "Síguenos": "Follow us", "Legal": "Legal", "Aviso legal": "Legal notice", "Privacidad y cookies": "Privacy and cookies", "© Borde. Hecho a mano en Barcelona.": "© Borde. Handmade in Barcelona.", "El borde lo es todo.": "The edge is everything.", "Cocinas y muebles a medida, diseñados y fabricados en Barcelona.": "Made-to-measure kitchens and furniture, designed and built in Barcelona.", "Hablemos de tu proyecto": "Tell us about your project", "Del mueble más grande al objeto más pequeño.": "From the largest piece of furniture to the smallest object.", "Lo que hacemos": "What we make", "Cada cocina, en su color. Fórmica, roble o laca, con el canto siempre a la vista.": "Every kitchen in its own colour. Laminate, oak or lacquer, always with the edge on show.", "Piezas que diseñamos y hacemos en el taller, explorando la materialidad del contrachapado y la fórmica.": "Pieces we design and make in our workshop, exploring the materiality of plywood and laminate.", "Qué espacio, medidas aproximadas y para cuándo. Te respondemos en 48 h con una primera idea.": "Which space, rough measurements and timing. We'll reply within 48 hours with a first idea.", "Cuéntanos tu proyecto.": "Tell us about your project.", "Pregúntanos por nuestros productos": "Ask us about our products", "¿Te ha gustado lo que has visto?": "Did you like what you saw?", "Dinos qué espacio es, unas medidas aproximadas y para cuándo lo necesitas, y te respondemos.": "Tell us about the space, rough measurements and when you need it, and we'll get back to you.", "Enviando…": "Sending…", "Gracias. Recibimos tu mensaje y te respondemos pronto.": "Thank you. We got your message and will reply soon.", "No pudimos enviarlo desde aquí. Se abrirá tu correo con el mensaje listo; si no, escríbenos a hola@borde.studio.": "We couldn't send it from here. Your email app will open with the message ready; if not, write to hola@borde.studio."}}, LANG='es', bT=function(es){ return (LANG!=='es'&&D[LANG][es])||es; }; window.bT=bT;
+  var nodes=[], w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){ var p=n.parentNode; if(!p||/SCRIPT|STYLE/.test(p.nodeName)||p.closest('#stmtText')) return 2; return n.nodeValue.trim()?1:2; }});
+  while(w.nextNode()){ var n=w.currentNode; nodes.push([n,n.nodeValue.trim(),n.nodeValue]); }
+  var ph=[].slice.call(document.querySelectorAll('[placeholder]')).map(function(e){return [e,e.getAttribute('placeholder')];});
+  var st=document.getElementById('stmtText'), stES='Diseñamos contigo, fabricamos en nuestro taller y cuidamos cada unión, cada canto, cada cajón. Y si el diseño ya es tuyo, lo hacemos realidad.';
+  function setLang(l){ LANG=l; document.documentElement.lang=l;
+    nodes.forEach(function(x){ var t=bT(x[1]); x[0].nodeValue=x[2].replace(x[1],t); });
+    ph.forEach(function(x){ x[0].setAttribute('placeholder',bT(x[1])); });
+    if(st){ var lit=st.querySelectorAll('.w.lit').length; st.innerHTML=bT(stES).split(/\s+/).map(function(w,i){return '<span class="w'+(i<lit?' lit':'')+'">'+w+'</span>';}).join(' '); if(window.bStmt) window.bStmt(); }
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.textContent.trim().toLowerCase()===l?'true':'false'); });
+    try{ localStorage.setItem('borde-lang',l); }catch(e){} }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click',function(){ setLang(b.textContent.trim().toLowerCase()); }); });
+  var saved=null; try{ saved=localStorage.getItem('borde-lang'); }catch(e){}
+  if(!saved){ var nl=(navigator.language||'').toLowerCase(); saved=nl.indexOf('ca')===0?'ca':'es'; }
+  if(saved!=='es') setLang(saved);
+})();
+</script>
+<script>
+document.querySelectorAll('[data-topic]').forEach(function(a){ a.addEventListener('click',function(){ var sel=document.getElementById('f-topic'); if(!sel) return; var want=window.bT?bT(a.dataset.topic):a.dataset.topic; [].forEach.call(sel.options,function(o,i){ if(o.textContent.trim()===want) sel.selectedIndex=i; }); }); });
+</script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)){ document.querySelectorAll('video.lazyv').forEach(function(v){ v.preload='metadata'; if(!reduce) v.play().catch(function(){}); }); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target;
+    if(e.isIntersecting){ if(v.preload==='none') v.preload='auto'; if(!reduce){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } }
+    else v.pause(); }); },{rootMargin:'200px 0px',threshold:.01});
+  document.querySelectorAll('video.lazyv').forEach(function(v){ io.observe(v); });
+  var h=document.getElementById('heroVideo'), t=document.getElementById('heroToggle');
+  if(h){ new IntersectionObserver(function(es){ var e=es[0]; if(t&&t.getAttribute('aria-pressed')==='true') return;
+    if(e.isIntersecting){ var p=h.play(); if(p&&p.catch)p.catch(function(){}); } else h.pause(); },{threshold:0}).observe(h); }
+})();
+</script>
+
+
+
+
+
+
+</body>
+</html>
