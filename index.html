@@ -371,6 +371,9 @@ section[id],article[id]{scroll-margin-top:84px}
 .logob-anim video{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 /* objetos en telefono: misma altura por fila */
 @media (max-width:760px){.objs{container-type:inline-size;--ohm:calc((100cqw - var(--gap)) / 2 * 1.25)}.objs .obj:not(:first-child):not(.wide) img,.objs .obj:not(:first-child):not(.wide) video{aspect-ratio:auto!important;height:var(--ohm)}.objs .obj{align-content:start}}
+
+/* sin saltos: reservar la barra de scroll durante el bloqueo de la intro */
+html{scrollbar-gutter:stable}
 </style>
 <link rel="canonical" href="https://borde.studio/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Borde.", "url": "https://borde.studio/", "email": "hola@borde.studio", "image": "https://borde.studio/og.jpg", "logo": "https://borde.studio/apple-touch-icon.png", "description": "Taller de diseño y fabricación en Barcelona. Cocinas, muebles y objetos a medida para particulares, arquitectos e interioristas.", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "areaServed": ["Barcelona", "Catalunya"], "knowsLanguage": ["es", "ca", "en"]}</script>
@@ -392,7 +395,6 @@ section[id],article[id]{scroll-margin-top:84px}
 <main>
   <section class="hero is-brand" aria-label="Cocina hecha por Borde.">
     <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="media/poster_x1_16x9.jpg" aria-label="La B de Borde. se estira con el nombre y da paso a una cocina de madera, con acercamientos a cajones y horno.">
-      <source src="media/hero_x7_16x9.mp4" type="video/mp4">
     </video>
     <div class="hero-copy">
       <h1 class="light h-xl">El borde lo es todo.</h1>
