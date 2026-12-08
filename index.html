@@ -651,9 +651,11 @@ html{scrollbar-gutter:stable}
   /* colores del cuadro del logo: fondo y logo (sobre mostaza, logo negro) */
   var LC=[['#1B1C1C','#F6F5EF'],['#303B56','#F6F5EF'],['#A24617','#F6F5EF'],['#4C5030','#F6F5EF'],['#CE8A39','#1B1C1C']];
   function logoColor(){ if(!LOGO) return; var p=LC[lci%LC.length]; LOGO.style.backgroundColor=p[0]; LOGO.style.color=p[1]; }
+  /* alto libre: pantalla menos el menu fijo y el titulo de la seccion, asi se ve el mosaico entero con su titulo */
+  function hdr(){ var h=document.querySelector('.site-head'), t=g.previousElementSibling; return (h?h.offsetHeight:84)+(t?t.offsetHeight+24:60); }
   function build(){ var c=innerWidth<=760?4:8, tile=(g.clientWidth-(c-1))/c;
     /* filas enteras que entran en la pantalla: asi no se corta la ultima */
-    var rows=Math.max(3,Math.min(Math.round(c*9/16),Math.floor((innerHeight+1)/(tile+1))));
+    var rows=Math.max(3,Math.min(Math.round(c*9/16),Math.floor((innerHeight-hdr()+1)/(tile+1))));
     if(c===cols&&rows===nrows) return; cols=c; nrows=rows; g.innerHTML=''; tiles=[];
     var lw=2, lh=1, lc=(c-lw)/2+1, lr=Math.floor((rows-lh)/2)+1;
     var L=document.createElement('div'); L.className='mlogo'; L.style.gridColumn=lc+' / span '+lw; L.style.gridRow=lr+' / span '+lh;
