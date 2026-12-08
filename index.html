@@ -532,7 +532,7 @@ html{scrollbar-gutter:stable}
   var v=document.getElementById('heroVideo'), t=document.getElementById('heroToggle');
   var portrait=window.matchMedia('(max-aspect-ratio: 1/1)');
   function pick(){
-    var want=portrait.matches?'media/hero_oliva_4x5.mp4':'media/hero_oliva_16x9.mp4';
+    var want=portrait.matches?'media/hero_oliva2_4x5.mp4':'media/hero_oliva2_16x9.mp4';
     var poster=portrait.matches?'media/poster_x1_4x5.jpg':'media/poster_x1_16x9.jpg';
     if(v.getAttribute('data-src')===want) return;
     v.setAttribute('data-src',want); v.poster=poster;
