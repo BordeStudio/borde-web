@@ -323,7 +323,8 @@ form.talk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10
 .mosaic .t i{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s ease}
 .mosaic .t i.on{opacity:1}
 .mlogo{background:var(--ink);display:flex;align-items:center;justify-content:center;padding:6%}
-.mlogo svg{width:62%;height:auto;color:inherit}
+.mlogo svg{display:block;color:inherit}
+.mlogo{padding:0;min-height:0;min-width:0;overflow:hidden}
 .mlogo{color:#F6F5EF;transition:background-color .7s ease,color .7s ease}
 @media (max-width:760px){.mosaic{--mc:4}}
 .objs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
@@ -668,7 +669,9 @@ html{scrollbar-gutter:stable}
     var lw=c%2?3:2, lh=1, lc=(c-lw)/2+1,   /* el logo ocupa 2 cuadros (o 3 si las columnas son impares) para quedar centrado */
         lr=Math.floor((rows-lh)/2)+1;
     var L=document.createElement('div'); L.className='mlogo'; L.style.gridColumn=lc+' / span '+lw; L.style.gridRow=lr+' / span '+lh;
-    var svg=document.querySelector('footer .logob'); if(svg){ var cl=svg.cloneNode(true); cl.removeAttribute('class'); L.appendChild(cl); }
+    var svg=document.querySelector('footer .logob'); if(svg){ var cl=svg.cloneNode(true); cl.removeAttribute('class');
+      /* el logo se mide por el alto del cuadro: mitad de alto, con aire alrededor; asi nunca estira la fila */
+      var tw=(W-(c-1))/c; cl.style.height=Math.round(tw*0.46)+'px'; cl.style.width='auto'; cl.style.maxWidth='84%'; L.appendChild(cl); }
     g.appendChild(L); LOGO=L; logoColor();
     for(var i=0;i<c*rows-lw*lh;i++){ var t=document.createElement('div'); t.className='t';
       var a=document.createElement('i'),b=document.createElement('i'); t.appendChild(a); t.appendChild(b); a.className='on'; g.appendChild(t); var T={el:t,a:a,b:b,c:false}; tiles.push(T); var o=pickFor(T); T.c=!!o.c; paint(a,o); } }
