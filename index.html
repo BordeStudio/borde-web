@@ -323,7 +323,7 @@ form.talk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10
 .mosaic .t i{position:absolute;inset:0;background-repeat:no-repeat;opacity:0;transition:opacity .7s ease}
 .mosaic .t i.on{opacity:1}
 .mlogo{background:var(--ink);display:flex;align-items:center;justify-content:center;padding:6%}
-.mlogo svg{width:84%;height:auto;color:inherit}
+.mlogo svg{width:62%;height:auto;color:inherit}
 .mlogo{color:#F6F5EF;transition:background-color .7s ease,color .7s ease}
 @media (max-width:760px){.mosaic{--mc:4}}
 .objs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
@@ -470,7 +470,7 @@ html{scrollbar-gutter:stable}
   </section>
 
   <section class="gente-band" aria-label="Dos personas cocinando en una cocina oliva de Borde.">
-    <video class="lazyv" muted loop playsinline preload="none" poster="media/escena_cocinando.jpg" aria-hidden="true"><source src="media/escena_cocinando2.mp4" type="video/mp4"></video>
+    <video class="lazyv" muted loop playsinline preload="none" poster="media/escena_cocinando.jpg" aria-hidden="true"><source src="media/escena_cocinando3.mp4" type="video/mp4"></video>
     <p class="gente-tag">Primero entendemos cómo cocinas.</p>
   </section>
 
@@ -660,14 +660,13 @@ html{scrollbar-gutter:stable}
   function logoColor(){ if(!LOGO) return; var p=LC[lci%LC.length]; LOGO.style.backgroundColor=p[0]; LOGO.style.color=p[1]; }
   /* alto libre: pantalla menos el menu fijo y el titulo de la seccion, asi se ve el mosaico entero con su titulo */
   function hdr(){ var h=document.querySelector('.site-head'), t=g.previousElementSibling; return (h?h.offsetHeight:84)+(t?t.offsetHeight+(parseFloat(getComputedStyle(t).marginBottom)||0)+16:60); }
-  function build(){ var c=innerWidth<=760?4:8, tile=(g.clientWidth-(c-1))/c;
-    /* filas enteras que entran en la pantalla: asi no se corta la ultima */
-    var rows=Math.max(3,Math.round(c*9/16));
-    /* siempre las mismas filas (5 en pantalla grande); si no entran, los cuadros se hacen un poco mas bajos */
-    var rh=Math.max(Math.round(tile*0.62),Math.min(tile,Math.floor((innerHeight-hdr()-(rows-1))/rows)));
-    g.style.gridAutoRows=rh+'px'; g.classList.add('rows-fit');
+  function build(){ var mob=innerWidth<=760, rows=mob?3:5, W=g.clientWidth, c=4;
+    /* cuadros siempre cuadrados y 5 filas enteras: si la pantalla es baja, entran mas columnas */
+    if(!mob){ var side=(innerHeight-hdr()-(rows-1))/rows; c=Math.max(8,Math.ceil((W+1)/(side+1))); }
+    g.style.setProperty('--mc',c);
     if(c===cols&&rows===nrows) return; cols=c; nrows=rows; g.innerHTML=''; tiles=[];
-    var lw=2, lh=1, lc=(c-lw)/2+1, lr=Math.floor((rows-lh)/2)+1;
+    var lw=c%2?3:2, lh=1, lc=(c-lw)/2+1,   /* el logo ocupa 2 cuadros (o 3 si las columnas son impares) para quedar centrado */
+        lr=Math.floor((rows-lh)/2)+1;
     var L=document.createElement('div'); L.className='mlogo'; L.style.gridColumn=lc+' / span '+lw; L.style.gridRow=lr+' / span '+lh;
     var svg=document.querySelector('footer .logob'); if(svg){ var cl=svg.cloneNode(true); cl.removeAttribute('class'); L.appendChild(cl); }
     g.appendChild(L); LOGO=L; logoColor();
