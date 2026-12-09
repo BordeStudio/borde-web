@@ -646,9 +646,11 @@ html{scrollbar-gutter:stable}
     var btn=e.target.querySelector('button[type=submit]'), hp=document.getElementById('f-web');
     if(hp&&hp.value) return;
     btn.disabled=true; note.textContent=bT('Enviando…'); note.hidden=false;
-    fetch('https://formsubmit.co/ajax/hola@borde.studio',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    /* si FormSubmit no responde en 15 s, pasamos al correo del visitante */
+    var ctl=('AbortController' in window)?new AbortController():null, tmo=setTimeout(function(){ if(ctl) ctl.abort(); },15000);
+    fetch('https://formsubmit.co/ajax/hola@borde.studio',{method:'POST',signal:ctl?ctl.signal:undefined,headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify({_subject:'Web Borde: '+topic+' · '+name,_template:'table',_captcha:'false',_replyto:mail,Nombre:name,Email:mail,'Qué quiere hacer':topic,Mensaje:msg})})
-    .then(function(r){ return r.json().then(function(j){ if(!r.ok||String(j.success)!=='true') throw 0; }); })
+    .then(function(r){ clearTimeout(tmo); return r.json().then(function(j){ if(!r.ok||String(j.success)!=='true') throw 0; }); })
     .then(function(){ e.target.reset(); note.textContent=bT('Gracias. Recibimos tu mensaje y te respondemos pronto.'); })
     .catch(function(){
       var body='Nombre: '+name+'\nEmail: '+mail+'\nQué quiero hacer: '+topic+'\n\n'+msg;
