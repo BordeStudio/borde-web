@@ -797,7 +797,8 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
       if(w&&h&&vw&&vh){ cv=document.createElement('canvas'); cv.width=Math.round(w*d); cv.height=Math.round(h*d);
         var s=Math.max(cv.width/vw,cv.height/vh), x=cv.getContext('2d'); x.drawImage(v,(cv.width-vw*s)/2,(cv.height-vh*s)/2,vw*s,vh*s);
         try{ var W=cv.width,H=cv.height,im=x.getImageData(0,0,W,H),p=im.data,x0=W,x1=0,y0=H,y1=0;
-          for(var i=0,n=0;i<p.length;i+=4,n++){ var L=p[i]*.3+p[i+1]*.59+p[i+2]*.11, a=(L-60)/120; a=a<0?0:(a>1?1:a); p[i+3]=Math.round(a*255);
+          var br=0,bg=0,bb=0,bn=0; for(var j=0;j<p.length;j+=64){ if(p[j]*.3+p[j+1]*.59+p[j+2]*.11>200){br+=p[j];bg+=p[j+1];bb+=p[j+2];bn++;} } if(bn){br=br/bn|0;bg=bg/bn|0;bb=bb/bn|0;}else{br=246;bg=245;bb=239;}
+          for(var i=0,n=0;i<p.length;i+=4,n++){ var L=p[i]*.3+p[i+1]*.59+p[i+2]*.11, a=(L-90)/80; a=a<0?0:(a>1?1:a); p[i]=br;p[i+1]=bg;p[i+2]=bb; p[i+3]=Math.round(a*255);
             if(a<.5){ var px=n%W, py=(n/W)|0; if(px<x0)x0=px; if(px>x1)x1=px; if(py<y0)y0=py; if(py>y1)y1=py; } }
           x.putImageData(im,0,0); if(x1>x0){ ox=(x0+x1)/2/W*100; oy=(y0+y1)/2/H*100; } mascara=true; }catch(e){}
         cv.setAttribute('aria-hidden','true');
