@@ -826,7 +826,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   // titular, texto y menu. Si nadie scrollea, a los pocos segundos se abre solo.
   var root=document.documentElement, hero=document.querySelector('.hero');
   var LOGO_LLENO=1.25, CORTE=2.5, LENTO=0.7, RECORRIDO=1500, ESPERA=4500, QUIETO=2500;
-  var fase='', pausado=false, lista=false, cv=null, mascara=false, prog=0, cocina=false, autoT=null, anim=0, tFull=null, hint=null;
+  var abriendo=false, fase='', pausado=false, lista=false, cv=null, mascara=false, prog=0, cocina=false, autoT=null, anim=0, tFull=null, hint=null;
   function velocidad(r){ try{ v.defaultPlaybackRate=r; v.playbackRate=r; }catch(e){} }
   function reproducir(){ if(t.getAttribute('aria-pressed')==='true') return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
   function setFase(f){ fase=f; root.classList.toggle('i-logo',f==='logo'); root.classList.toggle('i-render',f==='render'); if(f==='full'){ root.classList.remove('intro-lock'); quitar(); } }
@@ -852,13 +852,13 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   function quitarHint(){ if(hint){ var h=hint; hint=null; h.classList.remove('on'); setTimeout(function(){ if(h.parentNode) h.parentNode.removeChild(h); },700); } }
   function arrancarCocina(){ if(cocina) return; cocina=true; try{ v.currentTime=CORTE; }catch(e){} velocidad(1); pausado=false; reproducir(); setFase('render'); }
   function terminar(){ cancelAnimationFrame(anim); clearTimeout(autoT); var c=cv; cv=null; if(c&&c.parentNode) c.parentNode.removeChild(c); quitarHint(); clearTimeout(tFull); tFull=setTimeout(full,450); }
-  function auto(){ if(fase==='full') return; arrancarCocina(); var s=prog, t0=performance.now(), dur=Math.max(300,2300*(1-s));
+  function auto(){ if(fase==='full') return; abriendo=true; arrancarCocina(); var s=prog, t0=performance.now(), dur=Math.max(300,2000*(1-s));
     cancelAnimationFrame(anim); (function step(now){ var q=Math.min(1,(now-t0)/dur); prog=s+(1-s)*q; pintar(); if(q<1) anim=requestAnimationFrame(step); else terminar(); })(t0); }
   function programarAuto(ms){ clearTimeout(autoT); autoT=setTimeout(auto,ms); }
   function avanzar(d){ if(fase==='full') return;
     if(!lista){ if(v.currentTime<LOGO_LLENO){ try{ v.currentTime=LOGO_LLENO; }catch(e){} } return; }
     if(!cv){ full(); return; }
-    cancelAnimationFrame(anim); arrancarCocina(); prog+=d; pintar(); programarAuto(QUIETO); if(prog>=1) terminar(); }
+    if(abriendo) return; abriendo=true; clearTimeout(autoT); auto(); }
   function full(){ if(fase==='full') return; clearTimeout(autoT); cancelAnimationFrame(anim); velocidad(1);
     if(v.currentTime<CORTE){ try{ v.currentTime=CORTE; }catch(e){} }
     if(pausado){ pausado=false; reproducir(); }
