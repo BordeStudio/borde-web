@@ -750,7 +750,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   // 2) la cocina, solo con el logo arriba a la izquierda; 3) aparecen titular, texto, boton y menu.
   // Si alguien scrollea, toca o usa el teclado durante la intro, se adelanta todo.
   var root=document.documentElement, hero=document.querySelector('.hero');
-  var LOGO_LLENO=1.25, CORTE=2.5, PAUSA_LOGO=2500, VER_COCINA=3000, LENTO=0.7;
+  var LOGO_LLENO=1.25, CORTE=2.5, PAUSA_LOGO=1500, VER_COCINA=3000, LENTO=0.7;
   var fase='', tPausa=null, tCocina=null, pausado=false;
   function velocidad(r){ try{ v.defaultPlaybackRate=r; v.playbackRate=r; }catch(e){} }
   function reproducir(){ if(t.getAttribute('aria-pressed')==='true') return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
@@ -761,8 +761,20 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
     if(pausado){ pausado=false; reproducir(); }
     setFase('full'); }
   function adelantar(e){ if(fase==='full') return; if(e&&e.cancelable) e.preventDefault();
-    if(fase==='logo'){ clearTimeout(tPausa); pausado=false; try{v.currentTime=CORTE;}catch(err){} velocidad(1); reproducir(); render(); clearTimeout(tCocina); tCocina=setTimeout(full,700); }
+    if(fase==='logo'){ clearTimeout(tPausa); disolver(); clearTimeout(tCocina); tCocina=setTimeout(full,700); }
     else full(); }
+  function disolver(){ /* congela el logo en un canvas, salta a la cocina y funde el logo encima */
+    var cv=null;
+    try{ var w=v.offsetWidth,h=v.offsetHeight,d=window.devicePixelRatio||1,vw=v.videoWidth,vh=v.videoHeight;
+      if(w&&h&&vw&&vh){ cv=document.createElement('canvas'); cv.width=Math.round(w*d); cv.height=Math.round(h*d);
+        var s=Math.max(cv.width/vw,cv.height/vh), x=cv.getContext('2d'); x.drawImage(v,(cv.width-vw*s)/2,(cv.height-vh*s)/2,vw*s,vh*s);
+        cv.setAttribute('aria-hidden','true');
+        cv.style.cssText='position:absolute;left:'+v.offsetLeft+'px;top:'+v.offsetTop+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;opacity:1;transition:opacity 1.3s ease';
+        v.parentNode.insertBefore(cv,v.nextSibling); } }catch(e){ cv=null; }
+    var hecho=false; function fundir(){ if(hecho||!cv) return; hecho=true; requestAnimationFrame(function(){ cv.style.opacity='0'; setTimeout(function(){ if(cv&&cv.parentNode) cv.parentNode.removeChild(cv); },1500); }); }
+    v.addEventListener('seeked',function f(){ v.removeEventListener('seeked',f); fundir(); });
+    setTimeout(fundir,700);
+    try{ v.currentTime=CORTE; }catch(e){} velocidad(1); pausado=false; reproducir(); render(); }
   function teclas(e){ if([' ','Spacebar','PageDown','PageUp','ArrowDown','ArrowUp','Home','End'].indexOf(e.key)>-1) adelantar(e); }
   function quitar(){ window.removeEventListener('wheel',adelantar); window.removeEventListener('touchmove',adelantar); window.removeEventListener('keydown',teclas); }
   if(reduce.matches || location.hash.length>1){ setFase('full'); }
@@ -775,7 +787,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
     v.addEventListener('timeupdate',function(){
       if(fase!=='logo') return;
       if(!pausado && tPausa===null && v.currentTime>=LOGO_LLENO){ pausado=true; v.pause();
-        tPausa=setTimeout(function(){ if(fase!=='logo'||!pausado) return; pausado=false; reproducir(); },PAUSA_LOGO); }
+        tPausa=setTimeout(function(){ if(fase!=='logo'||!pausado) return; disolver(); },PAUSA_LOGO); }
       if(v.currentTime>=CORTE) render();
     });
     t.addEventListener('click',full);
