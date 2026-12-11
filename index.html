@@ -1113,7 +1113,13 @@ document.querySelectorAll('[data-topic]').forEach(function(a){ a.addEventListene
   a.addEventListener('click',function(e){ e.preventDefault();
     var m=document.querySelector('.menu'); if(m) m.classList.remove('open');
     var r=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({top:0,behavior:r?'auto':'smooth'});
+    /* siempre al hero: si estás lejos, salto cerca y termino suave; y verificación final */
+    var vh=window.innerHeight||800;
+    if(r||scrollY>vh*3){ window.scrollTo({top:r?0:vh*0.6,behavior:'auto'}); }
+    if(!r) requestAnimationFrame(function(){ window.scrollTo({top:0,behavior:'smooth'}); });
+    var hecho=false; function fin(){ if(hecho) return; hecho=true; if(scrollY>0) window.scrollTo({top:0,behavior:'auto'}); }
+    if('onscrollend' in window) window.addEventListener('scrollend',function f(){ window.removeEventListener('scrollend',f); setTimeout(fin,50); });
+    setTimeout(fin,1200);
     if(location.hash) history.replaceState(null,'',location.pathname+location.search); });
 })();
 </script>
