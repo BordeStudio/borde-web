@@ -221,6 +221,8 @@ html.intro-lock body{touch-action:none}
 .talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);padding-top:var(--section)}
 .talk-copy{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(20px,2.4vw,44px);border-radius:var(--r-card);background:var(--ink);color:var(--bg)}
 .talk-copy .label{color:#B9B3A8}
+.contact-lines{display:grid;gap:10px}
+.contact-line a.tel{color:inherit;text-decoration:none}
 .contact-line{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:clamp(16px,1.3vw,22px)}
 .copy-btn{height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(246,245,239,.4);background:transparent;color:var(--bg);font-size:12.5px;cursor:pointer}
 form.talk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:clamp(16px,1.6vw,28px);border-radius:var(--r-card);background:var(--panel);align-content:start}
@@ -580,7 +582,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
 
 </style>
 <link rel="canonical" href="https://borde.studio/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Borde.", "url": "https://borde.studio/", "email": "hola@borde.studio", "sameAs": ["https://www.instagram.com/borde.bcn/"], "image": "https://borde.studio/og.jpg", "logo": "https://borde.studio/apple-touch-icon.png", "description": "Taller de diseño y fabricación en Barcelona. Cocinas, muebles y objetos a medida para particulares, arquitectos e interioristas.", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "areaServed": ["Barcelona", "Catalunya"], "knowsLanguage": ["es", "ca", "en"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Borde.", "url": "https://borde.studio/", "email": "hola@borde.studio", "telephone": "+34644122935", "sameAs": ["https://www.instagram.com/borde.bcn/"], "image": "https://borde.studio/og.jpg", "logo": "https://borde.studio/apple-touch-icon.png", "description": "Taller de diseño y fabricación en Barcelona. Cocinas y muebles a medida en contrachapado, para particulares, arquitectos e interioristas.", "address": {"@type": "PostalAddress", "addressLocality": "Barcelona", "addressCountry": "ES"}, "areaServed": ["Barcelona", "Catalunya"], "knowsLanguage": ["es", "ca", "en"]}</script>
 </head>
 <body>
 
@@ -722,8 +724,9 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
         <h2 class="light h-l" id="talk-title">Cuéntanos tu proyecto.</h2>
       </div>
       <p class="body" style="margin:0">Dinos qué espacio es, unas medidas aproximadas y para cuándo lo necesitas, y te respondemos.</p>
-      <div class="contact-line"><span id="mailText">hola@borde.studio</span><button class="copy-btn" id="copyMail" type="button">Copiar</button></div>
-      <div class="row"><a class="btn btn-light" href="https://www.instagram.com/borde.bcn/" target="_blank" rel="noopener">Instagram</a></div>
+      <div class="contact-lines"><div class="contact-line"><span id="mailText">hola@borde.studio</span><button class="copy-btn" id="copyMail" type="button">Copiar</button></div>
+      <div class="contact-line"><a class="tel" href="tel:+34644122935">+34 644 12 29 35</a></div></div>
+      <div class="row"><a class="btn btn-light" href="https://wa.me/34644122935?text=Hola%20Borde.%2C%20quiero%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-light" href="https://www.instagram.com/borde.bcn/" target="_blank" rel="noopener">Instagram</a></div>
     </div>
     <form class="talk-form" id="talkForm" novalidate>
       <label>Nombre<input id="f-name" name="name" type="text" autocomplete="name"></label>
@@ -757,7 +760,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
     <div class="foot">
       <div><span class="label">Borde.</span><a href="#cocinas">Cocinas</a><a href="#proyecto">Proyectos</a><a href="#estudios">Para estudios</a><a href="#como-trabajamos">Cómo trabajamos</a><a href="#contacto">Contacto</a><a href="info.html#nosotros">Nosotros</a></div>
       <div><span class="label">Ayuda</span><a href="info.html#preguntas">Preguntas frecuentes</a><a href="info.html#cuidados">Cuidados</a></div>
-      <div><span class="label">Síguenos</span><a href="https://www.instagram.com/borde.bcn/" target="_blank" rel="noopener">Instagram</a></div>
+      <div><span class="label">Contacto</span><a href="mailto:hola@borde.studio">hola@borde.studio</a><a href="tel:+34644122935">+34 644 12 29 35</a><a href="https://wa.me/34644122935?text=Hola%20Borde.%2C%20quiero%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/borde.bcn/" target="_blank" rel="noopener">Instagram</a></div>
       <div><span class="label">Legal</span><a href="info.html#aviso-legal">Aviso legal</a><a href="info.html#privacidad">Privacidad y cookies</a><span class="label" style="margin-top:10px">© Borde. Hecho a mano en Barcelona.</span></div>
     </div>
   </footer>
@@ -784,6 +787,8 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
     else if(h==='#contacto') bGC('contacto-'+zona(a),'Ir a contacto ('+zona(a)+'): '+a.textContent.trim());
     else if(h.charAt(0)==='#' && a.closest('.menu')) bGC('menu'+h.replace('#','-'),'Menú: '+a.textContent.trim());
     else if(h.indexOf('mailto:')===0) bGC('mail','Clic en el mail');
+    else if(h.indexOf('wa.me')>-1) bGC('whatsapp-'+zona(a),'WhatsApp ('+zona(a)+')');
+    else if(h.indexOf('tel:')===0) bGC('telefono-'+zona(a),'Clic en el teléfono ('+zona(a)+')');
   },true);
   var usado=false;
   document.addEventListener('input',function(e){ if(!usado && e.target.classList && e.target.classList.contains('pv-range')){ usado=true; bGC('comparador','Usó el comparador boceto/cocina'); } },true);
