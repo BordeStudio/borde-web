@@ -832,7 +832,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   // ventana (la cocina se ve a traves del logo, que crece y se desvanece al ritmo del scroll); 3) aparecen
   // titular, texto y menu. Si nadie scrollea, a los pocos segundos se abre solo.
   var root=document.documentElement, hero=document.querySelector('.hero');
-  var LOGO_LLENO=1.25, CORTE=2.5, LENTO=0.7, RECORRIDO=1500, ESPERA=4500, QUIETO=2500;
+  var LOGO_LLENO=1.25, CORTE=2.5, LENTO=0.7, RECORRIDO=1500, ESPERA=1500, QUIETO=2500;
   var abriendo=false, fase='', pausado=false, lista=false, cv=null, mascara=false, prog=0, cocina=false, autoT=null, anim=0, tFull=null, hint=null;
   function velocidad(r){ try{ v.defaultPlaybackRate=r; v.playbackRate=r; }catch(e){} }
   function reproducir(){ if(t.getAttribute('aria-pressed')==='true') return; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
