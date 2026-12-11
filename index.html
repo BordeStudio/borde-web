@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es">
-<head><script>(function(){try{var r=document.documentElement,h=location.hash.length>1,m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!h&&!m){r.classList.add("i-logo","intro-lock");}if(window.matchMedia&&matchMedia("(max-aspect-ratio: 1/1)").matches){var vh=(window.visualViewport&&visualViewport.height)||innerHeight;if(vh)r.style.setProperty("--hero-h",Math.round(vh)+"px");}if(!h&&!m){setTimeout(function(){if(r.classList.contains("i-logo")&&!window.__bIntro){r.classList.remove("i-logo","intro-lock");}},9000);}}catch(e){}})();</script>
+<head><script>(function(){try{var r=document.documentElement,h=location.hash.length>1&&location.hash!=="#top",m=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;if(!h&&!m){r.classList.add("i-logo","intro-lock");}if(window.matchMedia&&matchMedia("(max-aspect-ratio: 1/1)").matches){var vh=(window.visualViewport&&visualViewport.height)||innerHeight;if(vh)r.style.setProperty("--hero-h",Math.round(vh)+"px");}if(!h&&!m){setTimeout(function(){if(r.classList.contains("i-logo")&&!window.__bIntro){r.classList.remove("i-logo","intro-lock");}},9000);}}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}/* imagenes que se destapan al bajar */
@@ -566,6 +566,8 @@ html{scrollbar-gutter:stable}
 .stmt-stick p,.gente-tag{font-size:var(--t-title)!important}
 .menu-main,.menu-list a,.head-right .lang button,.menu-btn-label{font-size:var(--t-small)!important}
 @media (hover:none),(max-width:700px){.menu-list a,.menu-lang button{font-size:var(--t-text)!important}}
+/* portada sin intro: el texto espera a que se vea la cocina */
+html.h-wait .hero-copy>*{opacity:0!important;transition:none!important}
 /* intro en tres tiempos: logo al centro, cocina con el logo arriba, despues el texto y el menu */
 .site-head{transition:background .3s,backdrop-filter .3s,opacity .9s}
 .head-right,.hero-toggle{transition:opacity .9s .45s}
@@ -880,7 +882,14 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   function tmove(e){ if(fase==='full') return; if(e.cancelable) e.preventDefault(); var y=e.touches[0].clientY; if(ty!==null){ var d=Math.abs(ty-y); if(d>0) avanzar(d*1.8/RECORRIDO); } ty=y; }
   function teclas(e){ if(fase==='full') return; if([' ','Spacebar','PageDown','ArrowDown','End'].indexOf(e.key)>-1){ e.preventDefault(); avanzar(.34); } }
   function quitar(){ window.removeEventListener('wheel',rueda); window.removeEventListener('touchstart',tstart); window.removeEventListener('touchmove',tmove); window.removeEventListener('keydown',teclas); }
-  if(reduce.matches || location.hash.length>1){ setFase('full'); }
+  if(location.hash==='#top') history.replaceState(null,'',location.pathname+location.search);
+  if(reduce.matches || location.hash.length>1){ /* sin intro: la portada arranca directo en la cocina, el texto aparece cuando ya se ve */
+    root.classList.add('h-wait'); setFase('full');
+    var listo=function(){ root.classList.remove('h-wait'); };
+    var saltar=function(){ try{ if(v.currentTime<CORTE) v.currentTime=CORTE; }catch(e){} };
+    if(v.readyState>=1) saltar(); else v.addEventListener('loadedmetadata',saltar,{once:true});
+    v.addEventListener('seeked',function f(){ if(v.currentTime>=CORTE-0.05){ v.removeEventListener('seeked',f); listo(); } });
+    setTimeout(listo,2500); }
   else {
     if('scrollRestoration' in history) history.scrollRestoration='manual';
     window.scrollTo(0,0); root.classList.add('intro-lock');
@@ -1096,6 +1105,16 @@ document.querySelectorAll('[data-topic]').forEach(function(a){ a.addEventListene
     document.querySelectorAll('.head-right .lang button').forEach(function(x){ if(x.textContent.trim().toLowerCase()===b.dataset.l) x.click(); });
     setTimeout(sync,30); var m=document.querySelector('.menu'); if(m){ m.classList.remove('open'); var mb=document.getElementById('menuBtn'); if(mb) mb.setAttribute('aria-expanded','false'); } }); });
   sync();
+})();
+</script>
+<script>
+(function(){ /* tocar "Borde." arriba a la izquierda lleva al inicio */
+  var a=document.querySelector('.site-head a[href="#top"]'); if(!a) return;
+  a.addEventListener('click',function(e){ e.preventDefault();
+    var m=document.querySelector('.menu'); if(m) m.classList.remove('open');
+    var r=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:r?'auto':'smooth'});
+    if(location.hash) history.replaceState(null,'',location.pathname+location.search); });
 })();
 </script>
 </body>
