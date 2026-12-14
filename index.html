@@ -1190,5 +1190,30 @@ document.querySelectorAll('[data-topic]').forEach(function(a){ a.addEventListene
     if(location.hash) history.replaceState(null,'',location.pathname+location.search); });
 })();
 </script>
+<script>
+/* EVENTOS_V2: hasta donde llegan, que vistas miran, idioma y formulario empezado (anonimo, sin cookies) */
+(function(){
+  if(!window.bGC) return;
+  var NOMBRES={'stmt':'Frase','a-medida':'Espacios a medida','acabados':'Cocinas','banos':'Baños','armarios':'Armarios','bibliotecas':'Bibliotecas',
+    'material':'El material','proyecto':'Proyecto Terraza','estudios':'Para estudios','como-trabajamos':'Cómo trabajamos','taller':'El taller','contacto':'Contacto'};
+  var visto={};
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var id=e.target.id||'pie';
+      if(e.isIntersecting&&!visto[id]){ visto[id]=1; bGC('llego-'+id,'Llegó a: '+(NOMBRES[id]||'Pie de página')); io.unobserve(e.target); } }); },{threshold:0,rootMargin:'0px 0px -40% 0px'});
+    Object.keys(NOMBRES).forEach(function(id){ var el=document.getElementById(id); if(el) io.observe(el); });
+    var pie=document.querySelector('footer'); if(pie) io.observe(pie);
+  }
+  /* vistas de los selectores (cocina, baño, armario, biblioteca) */
+  document.querySelectorAll('.acab').forEach(function(box){
+    box.querySelectorAll('.acab-sw button').forEach(function(b){ b.addEventListener('click',function(){
+      var k=b.getAttribute('data-ac'); bGC('vista-'+(box.id||'cocinas')+'-'+k,'Vista '+(NOMBRES[box.id]||box.id)+': '+k); }); }); });
+  /* idioma elegido */
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click',function(){
+    var l=b.textContent.trim().toLowerCase(); bGC('idioma-'+l,'Idioma: '+l.toUpperCase()); }); });
+  /* formulario empezado (para comparar con "formulario-enviado") */
+  var f=document.getElementById('talkForm'), ya=false;
+  if(f) f.addEventListener('focusin',function(){ if(!ya){ ya=true; bGC('formulario-empezado','Empezó a escribir el formulario'); } });
+})();
+</script>
 </body>
 </html>
