@@ -350,6 +350,7 @@ form.talk-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10
 /* sistema tipografico: un tamaño de titulo y uno de texto */
 :root{--t-title:clamp(32px,3.8vw,68px);--t-text:clamp(16px,1.25vw,20px)}
 .h-xl,.h-l,.h-m,.space-head h3,.terraza-text h4,.detalle-tag,#taller-title,.como-steps .num,.stmt-stick p{font-size:var(--t-title)!important;line-height:1.05}
+@media (min-width:761px){#stmtText .w{white-space:nowrap}}
 .body,.label,.btn,.nav a,.hero-copy p,.obj figcaption span,.obj figcaption span:first-child,.como-steps strong,.talk-form label,.talk-form input,.talk-form select,.talk-form textarea,.foot,.foot a,.chips a,.proj-tag>span,.contact-line,.form-note,.medida-card ul,.lang button,.hero-toggle,.copy-btn,.steps li{font-size:var(--t-text)}
 .space-head{gap:6px 20px;margin-bottom:clamp(16px,1.6vw,24px)}
 .como-steps strong,.obj figcaption span:first-child{font-weight:500;color:var(--ink)}
