@@ -837,7 +837,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   var v=document.getElementById('heroVideo'), t=document.getElementById('heroToggle');
   var portrait=window.matchMedia('(max-aspect-ratio: 1/1)');
   /* videos del hero, en orden: se pasan uno detras de otro. Para sumar uno nuevo, agregar su nombre aca. */
-  var HERO=['hero_espacios7'], hi=0, vuelta=false, pre=null, INTRO=2.5;   /* INTRO: segundos de la B al principio del primer video */
+  var HERO=['hero_espacios8'], hi=0, vuelta=false, pre=null, INTRO=2.5;   /* INTRO: segundos de la B al principio del primer video */
   function heroSrc(){ return 'media/'+HERO[hi]+(portrait.matches?'_4x5':'_16x9')+'.mp4'; }
   v.loop=false; v.dataset.intro='1';
   v.addEventListener('ended',function(){ vuelta=true; v.dataset.intro='0';
