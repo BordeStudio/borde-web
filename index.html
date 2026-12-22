@@ -847,8 +847,10 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
   var v=document.getElementById('heroVideo'), t=document.getElementById('heroToggle');
   var portrait=window.matchMedia('(max-aspect-ratio: 1/1), (max-width: 767px)');
   /* videos del hero, en orden: se pasan uno detras de otro. Para sumar uno nuevo, agregar su nombre aca. */
-  var HERO=['hero_casa4'], hi=0, vuelta=false, pre=null, INTRO=2.5;   /* INTRO: segundos de la B al principio del primer video */
-  function heroSrc(){ return 'media/'+HERO[hi]+(portrait.matches?'_4x5':'_16x9')+'.mp4'; }
+  var HERO=['hero_casa6'], hi=0, vuelta=false, pre=null, INTRO=2.5;   /* INTRO: segundos de la B al principio del primer video */
+  /* HERO_4K: en pantallas grandes o retina (mas de 2200 px reales de ancho) va la version 4K */
+  function grande(){ var w=Math.max(window.innerWidth||0,(screen&&screen.width)||0)*(window.devicePixelRatio||1); return w>2200; }
+  function heroSrc(){ return 'media/'+HERO[hi]+(portrait.matches?'_4x5':(grande()?'_16x9_4k':'_16x9'))+'.mp4'; }
   v.loop=false; v.dataset.intro='1';
   v.addEventListener('ended',function(){ vuelta=true; v.dataset.intro='0';
     if(HERO.length<2){ try{v.currentTime=INTRO;}catch(e){} var p=v.play(); if(p&&p.catch)p.catch(function(){}); return; }
@@ -909,15 +911,20 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
       cv.style.cssText='position:absolute;left:'+v.offsetLeft+'px;top:'+v.offsetTop+'px;width:'+w+'px;height:'+h+'px;pointer-events:none;opacity:1';
       zg=document.createElementNS(NS,'g'); var lg=document.createElementNS(NS,'g'); lg.setAttribute('transform','translate('+X+' '+Y+') scale('+(BW/237.2)+' '+(BH/110.5)+')');
       var pa=document.createElementNS(NS,'path'); pa.setAttribute('fill',col); pa.setAttribute('fill-rule','evenodd'); pa.setAttribute('d','M-4000 -4000H4237V4110H-4000Z '+LD);
-      lg.appendChild(pa); var bf=document.createElementNS(NS,'path'); bf.setAttribute('fill','rgb(26,27,28)'); bf.setAttribute('d',LD); bf.setAttribute('class','bFijo'); lg.appendChild(bf); zg.appendChild(lg); cv.appendChild(zg); v.parentNode.insertBefore(cv,v.nextSibling); mascara=true;
+      lg.appendChild(pa); /* LOGO_VECTOR */ pa.setAttribute('class','bAgujero'); var tp=document.createElementNS(NS,'rect'); tp.setAttribute('x','-4000'); tp.setAttribute('y','-4000'); tp.setAttribute('width','8237'); tp.setAttribute('height','8110'); tp.setAttribute('fill',col); tp.setAttribute('class','bTapa'); lg.appendChild(tp); var df=document.createElementNS(NS,'defs'), cp=document.createElementNS(NS,'clipPath'); cp.setAttribute('id','bClipB'); cp.setAttribute('clipPathUnits','userSpaceOnUse'); var cr=document.createElementNS(NS,'rect'); cr.setAttribute('x','150.15'); cr.setAttribute('y','-10'); cr.setAttribute('width','100'); cr.setAttribute('height','130'); cp.appendChild(cr); df.appendChild(cp); lg.appendChild(df); var bs=document.createElementNS(NS,'path'); bs.setAttribute('fill','rgb(26,27,28)'); bs.setAttribute('d',(LD.match(/M[^M]*/)||[LD])[0]); bs.setAttribute('clip-path','url(#bClipB)'); bs.setAttribute('transform','translate(-75.075 0)'); bs.setAttribute('class','bSola'); lg.appendChild(bs); var bf=document.createElementNS(NS,'path'); bf.setAttribute('fill','rgb(26,27,28)'); bf.setAttribute('d',LD); bf.setAttribute('class','bFijo'); lg.appendChild(bf); pintarLogo(); zg.appendChild(lg); cv.appendChild(zg); v.parentNode.insertBefore(cv,v.nextSibling); mascara=true;
     }catch(e){ cv=null; }
   }
+  function pintarLogo(){ if(!cv) return; var t=v.currentTime||0, est=!lista&&t>=.34&&t<.8, ini=!lista&&t<.34;
+    function vis(q,on){ var e=cv.querySelector(q); if(e) e.style.display=on?'':'none'; }
+    vis('.bTapa',ini); vis('.bSola',ini); vis('.bAgujero',!est&&!ini); vis('.bFijo',!est&&!ini); }
+  function bucleLogo(){ if(fase!=='logo'||cocina) return; if(!cv&&v.videoWidth) crearMascara(); pintarLogo(); if(!lista) requestAnimationFrame(bucleLogo); }
+  window.addEventListener('resize',function(){ if(cv&&!cocina&&fase==='logo'){ var c=cv; cv=null; if(c.parentNode) c.parentNode.removeChild(c); crearMascara(); pintarLogo(); } });
   function pintar(){ if(!cv) return; var e=prog<0?0:(prog>1?1:prog), k=e*e*(3-2*e);
     if(mascara&&zg){ var S=1+11*k*k; zg.setAttribute('transform','translate('+cx+' '+cy+') scale('+S+') translate('+(-cx)+' '+(-cy)+')'); cv.style.opacity=e>.65?String(Math.max(0,1-(e-.65)/.35)):'1'; }
     else cv.style.opacity=String(1-e);
     if(hint&&prog>0) hint.classList.remove('on'); }
   function quitarHint(){ if(hint){ var h=hint; hint=null; h.classList.remove('on'); setTimeout(function(){ if(h.parentNode) h.parentNode.removeChild(h); },700); } }
-  function arrancarCocina(){ if(cocina) return; if(!cv) crearMascara(); cocina=true; if(cv){ var bfx=cv.querySelector('.bFijo'); if(bfx) bfx.parentNode.removeChild(bfx); } try{ v.currentTime=CORTE; }catch(e){} velocidad(1); pausado=false; reproducir(); setFase('render'); }
+  function arrancarCocina(){ if(cocina) return; if(!cv) crearMascara(); cocina=true; if(cv){ ['.bFijo','.bTapa','.bSola'].forEach(function(q){ var e=cv.querySelector(q); if(e) e.parentNode.removeChild(e); }); var ag=cv.querySelector('.bAgujero'); if(ag) ag.style.display=''; } try{ v.currentTime=CORTE; }catch(e){} velocidad(1); pausado=false; reproducir(); setFase('render'); }
   function terminar(){ cancelAnimationFrame(anim); clearTimeout(autoT); var c=cv; cv=null; if(c&&c.parentNode) c.parentNode.removeChild(c); quitarHint(); clearTimeout(tFull); tFull=setTimeout(full,450); }
   function auto(){ if(fase==='full') return; abriendo=true; arrancarCocina(); var s=prog, t0=performance.now(), dur=Math.max(300,2000*(1-s));
     cancelAnimationFrame(anim); (function step(now){ var q=Math.min(1,(now-t0)/dur); prog=s+(1-s)*q; pintar(); if(q<1) anim=requestAnimationFrame(step); else terminar(); })(t0); }
@@ -949,6 +956,7 @@ html.i-logo .hero-copy>*,html.i-render .hero-copy>*{opacity:0;translate:0 14px;p
     window.__bIntro=1; setFase('logo'); velocidad(LENTO);
     window.addEventListener('wheel',rueda,{passive:false}); window.addEventListener('touchstart',tstart,{passive:true}); window.addEventListener('touchmove',tmove,{passive:false}); window.addEventListener('keydown',teclas);
     v.addEventListener('loadedmetadata',function(){ if(fase==='logo') velocidad(LENTO); });
+    v.addEventListener('loadedmetadata',function(){ if(fase==='logo') requestAnimationFrame(bucleLogo); }); if(v.readyState>=1) requestAnimationFrame(bucleLogo);
     v.addEventListener('timeupdate',function(){
       if(fase!=='logo') return;
       if(!lista && v.currentTime>=LOGO_LLENO){ lista=true; pausado=true; v.pause(); if(!cv) crearMascara(); /* LOGO_NITIDO */
